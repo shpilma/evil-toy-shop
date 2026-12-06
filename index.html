@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shpil_ma's EVIL Toy Shop</title>
+    <link rel="icon" href="ShopGuyFace.png" sizes="16x16" type="image/x-icon">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Mountains+of+Christmas:wght@700&family=Roboto:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="FunStyle.css">
+    <script src="app.js" defer></script>
+</head>
+<body>
+    <header class="site-header">
+        <div class="deco-top">
+            <img src="Chirstmas deco.png" alt="Christmas decoration">
+        </div>
+        <div class="header-box">
+            <h1 id="top">Shpil_ma's <img src="EVIL.gif" alt="EVIL GIF"> Toy Shop</h1>
+        </div>
+        <div class="header-tools">
+            <a class="tool-btn" href="toys.html" data-i18n="btn_catalog">🎁 Каталог</a>
+            <a class="tool-btn" href="cart.html"><span data-i18n="btn_cart">🛒 Корзина</span> <span class="badge" data-cart-count>0</span></a>
+            <a class="tool-btn" href="account.html" data-account-label>👤 Войти</a>
+            <!-- Список языков вставится сюда через JS -->
+        </div>
+        <nav class="main-nav">
+            <ul>
+                <li><a href="#toys" data-i18n="toys_title">Наши игрушки</a></li>
+                <li><a href="#evil" data-i18n="nav_evil">Про Evil Man</a></li>
+                <li><a href="#gallery" data-i18n="nav_gallery">Галерея</a></li>
+                <li><a href="#contacts" data-i18n="nav_contacts">Контакты</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <section id="toys">
+            <h2 data-i18n="toys_title">Наши игрушки</h2>
+            <p data-i18n="toys_desc1">Только самые <strong>злые</strong> игрушки в городе!</p>
+            <p data-i18n="toys_slogan">Наш слоган: <i>«Играй, пока молодой»</i>, и это <em>очень важно</em>.</p>
+            <p data-i18n="toys_work">Мы работаем <u>без выходных</u>. Нам <strong>НЕ</strong> платят. <br>Заходите в любое время!</p>
+            <p><a href="https://en.wikipedia.org/wiki/Nitrous_oxide" rel="external" target="_blank" data-i18n="toys_formula">Формула радости: N<sub>2</sub>O + игрушка = счастье.</a></p>
+            <p data-i18n="toys_area">Площадь магазина: ∞ м<sup>2</sup>.</p>
+            <blockquote data-i18n="toys_quote">«Игрушка - это <cite>маленькая жизнь</cite>», — сказал Evil Man.</blockquote>
+            <p data-i18n="toys_abbr">Сокращение <abbr title="Evil Toy Shop">ETS (Evil Toy Shop)</abbr> не используется в документах.</p>
+
+            <ol type="I" start="-1">
+                <li><span data-i18n="toys_list1">Игрушка</span>
+                    <ul>
+                        <li data-i18n="toys_list2">Мягкая</li>
+                        <li data-i18n="toys_list3">Плюшевая</li>
+                        <li data-i18n="toys_list4">Злая (EVIL)</li>
+                    </ul>
+                </li>
+                <li data-i18n="toys_list5">Игрулечка</li>
+                <li data-i18n="toys_list6">Игромир</li>
+                <li data-i18n="toys_list7">Игрик</li>
+            </ol>
+            <p class="cta-row"><a class="btn-link" href="toys.html" data-i18n="btn_full_catalog">Перейти в полный каталог →</a></p>
+        </section>
+
+        <article id="sales">
+            <h2 data-i18n="sales_title">Новогодние акции</h2>
+            <p data-i18n="sales_desc1">Скидка <strong>20%</strong> на все EVIL-игрушки!</p>
+            <p data-i18n="sales_desc2">При покупке двух — третья в подарок 🎁</p>
+            <h3 data-i18n="sales_hours">Режим работы</h3>
+            <ul>
+                <li data-i18n="sales_time1">Пн–Пт: 8:00–22:00</li>
+                <li data-i18n="sales_time2">Сб–Вс: 10:00–20:00</li>
+                <li data-i18n="sales_time3">Глорка-Флоркамвиль: 82:64–100:64</li>
+            </ul>
+        </article>
+
+        <section id="seven-toys">
+            <h2 data-i18n="seven_title">Семь игрушек</h2>
+            <p class="toys-hint" data-i18n="seven_hint">Нажмите на игрушку — она сразу попадёт в корзину 🛒</p>
+            <div class="toys-flower">
+                <button class="toy toy-blue"      type="button" title="Синяя игрушка"           data-add-to-cart="blue">🧸</button>
+                <button class="toy toy-purple"    type="button" title="Фиолетовая игрушка"      data-add-to-cart="purple">🦄</button>
+                <button class="toy toy-lightblue" type="button" title="Голубая игрушка"         data-add-to-cart="lightblue">🐬</button>
+                <button class="toy toy-red toy-main" type="button" title="Главная красная игрушка" data-add-to-cart="red">🎁</button>
+                <button class="toy toy-yellow"    type="button" title="Жёлтая игрушка"          data-add-to-cart="yellow">⭐</button>
+                <button class="toy toy-green"     type="button" title="Зелёная игрушка"         data-add-to-cart="green">🌲</button>
+                <button class="toy toy-orange"    type="button" title="Оранжевая игрушка"       data-add-to-cart="orange">🦊</button>
+            </div>
+        </section>
+
+        <section id="gallery">
+            <h2 data-i18n="gallery_title">Галерея</h2>
+            <figure>
+                <img src="Shop.png" alt="ShopShop photo">
+                <figcaption data-i18n="gallery_caption">Наш магазин</figcaption>
+            </figure>
+            <video controls width="100%" autoplay loop>
+                <source src="Dog5.mp4" type="video/mp4">
+            </video>
+            <figure>
+                <a href="https://en.wikipedia.org/wiki/Frog" rel="external" target="_blank">
+                    <img src="Tulen.png" alt="Tulen Photo" width="200" height="200">
+                </a>
+                <figcaption data-i18n="gallery_frog">Click here to frog</figcaption>
+            </figure>
+        </section>
+    </main>
+
+    <aside class="sidebar" id="evil">
+        <h2 data-i18n="evil_word">Слово Evil Man</h2>
+        <p><b>Im Evil</b></p>
+        <pre>      -Says the Evil man</pre>
+        <p>
+            <a href="#top">
+                <button type="button" data-i18n="evil_btn">Click here to go to beginning</button>
+            </a>
+        </p>
+    </aside>
+
+    <footer class="site-footer" id="contacts">
+        <address>
+            <span data-i18n="footer_dev">Разработчик:</span> Shpil_ma<br>
+            Email: <a href="mailto:DONTsendMEemail@gmail.com">DONTsendMEemail@gmail.com</a><br>
+            <span data-i18n="footer_phone">Телефон:</span> <a href="tel:88005553535">88005553535</a>
+        </address>
+        <p><small>© 2026 Shpil_ma's EVIL INCORPORATED</small></p>
+        <h2 id="end" data-i18n="footer_end">-The end of Shpil_ma's EVIL Shawp</h2>
+    </footer>
+</body>
+</html>

@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Корзина — Shpil_ma's EVIL Toy Shop</title>
+    <link rel="icon" href="ShopGuyFace.png" sizes="16x16" type="image/x-icon">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Mountains+of+Christmas:wght@700&family=Roboto:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="FunStyle.css">
+    <script src="app.js" defer></script>
+</head>
+<body>
+    <header class="site-header">
+        <div class="deco-top">
+            <img src="Chirstmas deco.png" alt="Christmas decoration">
+        </div>
+        <div class="header-box">
+            <h1>Shpil_ma's <img src="EVIL.gif" alt="EVIL GIF"> Toy Shop</h1>
+        </div>
+        <div class="header-tools">
+            <a class="tool-btn" href="toys.html" data-i18n="btn_catalog">🎁 Каталог</a>
+            <a class="tool-btn" href="cart.html"><span data-i18n="btn_cart">🛒 Корзина</span> <span class="badge" data-cart-count>0</span></a>
+            <a class="tool-btn" href="account.html" data-account-label>👤 Войти</a>
+        </div>
+        <nav class="main-nav">
+            <ul>
+                <li><a href="FunToyShop.html#toys" data-i18n="toys_title">Наши игрушки</a></li>
+                <li><a href="FunToyShop.html#evil" data-i18n="nav_evil">Про Evil Man</a></li>
+                <li><a href="FunToyShop.html#gallery" data-i18n="nav_gallery">Галерея</a></li>
+                <li><a href="FunToyShop.html#contacts" data-i18n="nav_contacts">Контакты</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <section id="cartSection">
+            <h2 data-i18n="cart_title">Корзина</h2>
+            <div id="cartEmpty" class="empty-state" hidden>
+                <span class="big">🛒</span>
+                <p data-i18n="cart_empty">Пока пусто. Evil Man грустит.</p>
+                <p class="cta-row"><a class="btn-link" href="toys.html" data-i18n="cart_go_cat">В каталог →</a></p>
+            </div>
+            <div id="cartContent" hidden>
+                <div id="cartItems"></div>
+                <div class="cart-summary">
+                    <p><span data-i18n="cart_items">Товаров:</span> <strong id="cartQty">0</strong></p>
+                    <p class="total"><span data-i18n="cart_total">Итого:</span> <span id="cartTotal">0 ₽</span></p>
+                    <button type="button" id="checkoutBtn" data-i18n="cart_checkout">Оформить заказ 🎄</button>
+                    <button type="button" id="clearCartBtn" class="btn-ghost" data-i18n="cart_clear">Очистить корзину</button>
+                    <div class="notice" id="checkoutNotice" hidden></div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <aside class="sidebar">
+        <h2 data-i18n="evil_word">Слово Evil Man</h2>
+        <p><b>Im Evil</b></p>
+        <pre>      -Says the Evil man</pre>
+        <p data-i18n="evil_delivery">Заказы мы не доставляем. Мы их отдаём. Лично. Злобно.</p>
+    </aside>
+
+    <footer class="site-footer">
+        <address>
+            <span data-i18n="footer_dev">Разработчик:</span> Shpil_ma<br>
+            Email: <a href="mailto:DONTsendMEemail@gmail.com">DONTsendMEemail@gmail.com</a><br>
+            Тел: <a href="tel:88005553535">88005553535</a>
+        </address>
+        <p><small>© 2026 Shpil_ma's EVIL INCORPORATED</small></p>
+        <h2 data-i18n="footer_end">-The end of Shpil_ma's EVIL Shawp</h2>
+    </footer>
+
+    <script>
+    function renderCart(){
+        const cart = getCart();
+        const ids  = Object.keys(cart);
+        const emptyEl   = document.getElementById('cartEmpty');
+        const contentEl = document.getElementById('cartContent');
+
+        if (ids.length === 0){
+            emptyEl.hidden = false;
+            contentEl.hidden = true;
+            return;
+        }
+        emptyEl.hidden = true;
+        contentEl.hidden = false;
+
+        document.getElementById('cartItems').innerHTML = ids.map(id => {
+            const p = productById(id);
+            if (!p) return '';
+            const qty = cart[id];
+            return `
+                <div class="cart-item">
+                    <div class="ci-emoji" style="background:${p.color}2b">${p.emoji}</div>
+                    <div class="ci-info">
+                        <h3>${getPName(p.id)}</h3>
+                        <p class="ci-price">${money(p.price)} / шт.</p>
+                    </div>
+                    <div class="ci-qty">
+                        <button type="button" class="qty-btn" data-dec="${id}">−</button>
+                        <input type="number" min="1" value="${qty}" data-qty="${id}">
+                        <button type="button" class="qty-btn" data-inc="${id}">+</button>
+                    </div>
+                    <div class="ci-sum">${money(p.price * qty)}</div>
+                    <button type="button" class="ci-remove" data-remove="${id}" title="Удалить">✕</button>
+                </div>`;
+        }).join('');
+
+        document.getElementById('cartQty').textContent   = cartCount();
+        document.getElementById('cartTotal').textContent = money(cartTotal());
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+        renderCart();
+        const itemsEl   = document.getElementById('cartItems');
+        const noticeEl  = document.getElementById('checkoutNotice');
+
+        itemsEl.addEventListener('click', (e) => {
+            const dec = e.target.closest('[data-dec]');
+            const inc = e.target.closest('[data-inc]');
+            const rem = e.target.closest('[data-remove]');
+            const cart = getCart();
+
+            if (dec){ setCartQty(dec.dataset.dec, (cart[dec.dataset.dec] || 1) - 1); renderCart(); }
+            if (inc){ setCartQty(inc.dataset.inc, (cart[inc.dataset.inc] || 0) + 1); renderCart(); }
+            if (rem){ removeFromCart(rem.dataset.remove); renderCart(); }
+        });
+
+        itemsEl.addEventListener('change', (e) => {
+            const inp = e.target.closest('[data-qty]');
+            if (!inp) return;
+            setCartQty(inp.dataset.qty, inp.value);
+            renderCart();
+        });
+
+        document.getElementById('clearCartBtn').addEventListener('click', () => {
+            if (!Object.keys(getCart()).length) return;
+            if (confirm(t('cart_clear') + '?')){ clearCart(); renderCart(); }
+        });
+
+        document.getElementById('checkoutBtn').addEventListener('click', () => {
+            const user = currentUser();
+            const cart = getCart();
+            if (!Object.keys(cart).length) return;
+
+            if (!user){
+                noticeEl.hidden = false;
+                noticeEl.innerHTML = t('cart_login_req');
+                return;
+            }
+
+            saveOrder({ user: user.email, items: cart, total: cartTotal(), date: Date.now() });
+            clearCart();
+
+            document.getElementById('cartContent').innerHTML = `
+                <div class="order-success">
+                    <h3>${t('cart_success')}</h3>
+                    <p>${t('cart_success_desc').replace('{name}', user.name)}</p>
+                    <p class="cta-row">
+                        <a class="btn-link" href="toys.html">${t('btn_back_cat')}</a>
+                        <a class="btn-link" href="account.html">${t('btn_my_orders')}</a>
+                    </p>
+                </div>`;
+        });
+    });
+    </script>
+</body>
+</html>

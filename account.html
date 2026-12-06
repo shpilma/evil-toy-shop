@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Личный кабинет — Shpil_ma's EVIL Toy Shop</title>
+    <link rel="icon" href="ShopGuyFace.png" sizes="16x16" type="image/x-icon">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Mountains+of+Christmas:wght@700&family=Roboto:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="FunStyle.css">
+    <script src="app.js" defer></script>
+</head>
+<body>
+    <header class="site-header">
+        <div class="deco-top">
+            <img src="Chirstmas deco.png" alt="Christmas decoration">
+        </div>
+        <div class="header-box">
+            <h1>Shpil_ma's <img src="EVIL.gif" alt="EVIL GIF"> Toy Shop</h1>
+        </div>
+        <div class="header-tools">
+            <a class="tool-btn" href="toys.html" data-i18n="btn_catalog">🎁 Каталог</a>
+            <a class="tool-btn" href="cart.html"><span data-i18n="btn_cart">🛒 Корзина</span> <span class="badge" data-cart-count>0</span></a>
+            <a class="tool-btn" href="account.html" data-account-label>👤 Войти</a>
+        </div>
+        <nav class="main-nav">
+            <ul>
+                <li><a href="FunToyShop.html#toys" data-i18n="toys_title">Наши игрушки</a></li>
+                <li><a href="FunToyShop.html#evil" data-i18n="nav_evil">Про Evil Man</a></li>
+                <li><a href="FunToyShop.html#gallery" data-i18n="nav_gallery">Галерея</a></li>
+                <li><a href="FunToyShop.html#contacts" data-i18n="nav_contacts">Контакты</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <section id="accountSection">
+            <h2 data-i18n="acc_title">Личный кабинет</h2>
+            <div id="profileBox" hidden>
+                <div class="profile-card">
+                    <p id="profileHi"></p>
+                    <p id="profileEmail"></p>
+                </div>
+                <h3 data-i18n="acc_orders">Мои заказы</h3>
+                <div id="ordersList"></div>
+                <p class="cta-row">
+                    <button type="button" id="logoutBtn" data-i18n="acc_logout">Выйти</button>
+                    <a class="btn-link" href="toys.html" data-i18n="btn_catalog">В каталог →</a>
+                </p>
+            </div>
+
+            <div id="authBox">
+                <div class="tabs">
+                    <button type="button" class="tab active" data-tab="login" data-i18n="acc_login_tab">Вход</button>
+                    <button type="button" class="tab" data-tab="register" data-i18n="acc_reg_tab">Регистрация</button>
+                </div>
+
+                <form id="loginForm" class="auth-form" novalidate>
+                    <label><span data-i18n="acc_email_lbl">Email</span> <input type="email" name="email" required placeholder="evil@shop.ru"></label>
+                    <label><span data-i18n="acc_pass_lbl">Пароль</span> <input type="password" name="password" required placeholder="••••••"></label>
+                    <p class="form-msg" id="loginMsg"></p>
+                    <button type="submit" data-i18n="acc_login_btn">Войти</button>
+                </form>
+
+                <form id="registerForm" class="auth-form" hidden novalidate>
+                    <label><span data-i18n="acc_name_lbl">Имя</span> <input type="text" name="name" required minlength="2" placeholder="Злой Покупатель"></label>
+                    <label><span data-i18n="acc_email_lbl">Email</span> <input type="email" name="email" required placeholder="evil@shop.ru"></label>
+                    <label><span data-i18n="acc_pass_lbl">Пароль</span> <input type="password" name="password" required minlength="4" placeholder="минимум 4 символа"></label>
+                    <label><span data-i18n="acc_confirm_lbl">Повторите пароль</span> <input type="password" name="confirm" required minlength="4" placeholder="ещё раз"></label>
+                    <p class="form-msg" id="registerMsg"></p>
+                    <button type="submit" data-i18n="acc_reg_btn">Зарегистрироваться</button>
+                </form>
+            </div>
+        </section>
+    </main>
+
+    <aside class="sidebar">
+        <h2 data-i18n="evil_word">Слово Evil Man</h2>
+        <p><b>Im Evil</b></p>
+        <pre>      -Says the Evil man</pre>
+        <p data-i18n="evil_reg">Регистрация бесплатна. Как и доброта. Но мы этим не пользуемся.</p>
+    </aside>
+
+    <footer class="site-footer">
+        <address>
+            <span data-i18n="footer_dev">Разработчик:</span> Shpil_ma<br>
+            Email: <a href="mailto:DONTsendMEemail@gmail.com">DONTsendMEemail@gmail.com</a><br>
+            Тел: <a href="tel:88005553535">88005553535</a>
+        </address>
+        <p><small>© 2026 Shpil_ma's EVIL INCORPORATED</small></p>
+        <h2 data-i18n="footer_end">-The end of Shpil_ma's EVIL Shawp</h2>
+    </footer>
+
+    <script>
+    function renderAccount(){
+        const params  = new URLSearchParams(location.search);
+        const nextUrl = params.get('next') || 'FunToyShop.html';
+        const profileBox = document.getElementById('profileBox');
+        const authBox    = document.getElementById('authBox');
+        
+        const user = currentUser();
+        if (!user){ 
+            profileBox.hidden = true; 
+            authBox.hidden = false; 
+            return; 
+        }
+
+        profileBox.hidden = false;
+        authBox.hidden = true;
+
+        document.getElementById('profileHi').innerHTML = t('acc_hi').replace('{name}', user.name);
+        document.getElementById('profileEmail').innerHTML = t('acc_email').replace('{email}', user.email);
+
+        const orders = getOrders().filter(o => o.user === user.email);
+        const list = document.getElementById('ordersList');
+
+        if (!orders.length){
+            list.innerHTML = `<p>${t('acc_no_orders')}</p>`;
+        } else {
+            list.innerHTML = orders.map(o => {
+                const qty = Object.values(o.items).reduce((a, b) => a + b, 0);
+                return `<div class="order-row"><span>${new Date(o.date).toLocaleString(currentLang === 'ru' ? 'ru-RU' : 'en-GB')}</span><span>${qty} шт.</span><strong>${money(o.total)}</strong></div>`;
+            }).join('');
+        }
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+        const params  = new URLSearchParams(location.search);
+        const nextUrl = params.get('next') || 'FunToyShop.html';
+        const loginForm  = document.getElementById('loginForm');
+        const regForm    = document.getElementById('registerForm');
+        const loginMsg   = document.getElementById('loginMsg');
+        const regMsg     = document.getElementById('registerMsg');
+
+        function openTab(name){
+            document.querySelectorAll('.tab').forEach(t => t.classList.toggle('active', t.dataset.tab === name));
+            loginForm.hidden = name !== 'login';
+            regForm.hidden   = name !== 'register';
+            loginMsg.textContent = '';
+            regMsg.textContent   = '';
+        }
+        document.querySelectorAll('.tab').forEach(t => t.addEventListener('click', () => openTab(t.dataset.tab)));
+        if (params.get('tab') === 'register') openTab('register');
+
+        loginForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const data = new FormData(loginForm);
+            const email = (data.get('email') || '').trim();
+            const pass  = data.get('password') || '';
+            if (!email || !pass){ loginMsg.textContent = t('val_fill_all'); return; }
+
+            const res = loginUser(email, pass);
+            if (!res.ok){ loginMsg.textContent = res.msg === 'Not found' ? 'Error' : 'Error'; return; }
+            toast(t('toast_welcome'));
+            setTimeout(() => location.href = nextUrl, 500);
+        });
+
+        regForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const data = new FormData(regForm);
+            const name  = (data.get('name') || '').trim();
+            const email = (data.get('email') || '').trim();
+            const pass  = data.get('password') || '';
+            const conf  = data.get('confirm') || '';
+
+            if (name.length < 2){ regMsg.textContent = t('val_name_short'); return; }
+            if (!/^\S+@\S+\.\S+$/.test(email)){ regMsg.textContent = t('val_email_bad'); return; }
+            if (pass.length < 4){ regMsg.textContent = t('val_pass_short'); return; }
+            if (pass !== conf){ regMsg.textContent = t('val_pass_match'); return; }
+
+            const res = registerUser(name, email, pass);
+            if (!res.ok){ regMsg.textContent = 'User exists'; return; }
+            toast(t('toast_acc_created'));
+            setTimeout(() => location.href = nextUrl, 600);
+        });
+
+        document.getElementById('logoutBtn').addEventListener('click', () => {
+            logoutUser();
+            toast(t('toast_logout'));
+            renderAccount();
+            openTab('login');
+        });
+
+        renderAccount();
+    });
+    </script>
+</body>
+</html>

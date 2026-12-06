@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Каталог — Shpil_ma's EVIL Toy Shop</title>
+    <link rel="icon" href="ShopGuyFace.png" sizes="16x16" type="image/x-icon">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Mountains+of+Christmas:wght@700&family=Roboto:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="FunStyle.css">
+    <script src="app.js" defer></script>
+</head>
+<body>
+    <header class="site-header">
+        <div class="deco-top">
+            <img src="Chirstmas deco.png" alt="Christmas decoration">
+        </div>
+        <div class="header-box">
+            <h1>Shpil_ma's <img src="EVIL.gif" alt="EVIL GIF"> Toy Shop</h1>
+        </div>
+        <div class="header-tools">
+            <a class="tool-btn" href="toys.html" data-i18n="btn_catalog">🎁 Каталог</a>
+            <a class="tool-btn" href="cart.html"><span data-i18n="btn_cart">🛒 Корзина</span> <span class="badge" data-cart-count>0</span></a>
+            <a class="tool-btn" href="account.html" data-account-label>👤 Войти</a>
+        </div>
+        <nav class="main-nav">
+            <ul>
+                <li><a href="FunToyShop.html#toys" data-i18n="toys_title">Наши игрушки</a></li>
+                <li><a href="FunToyShop.html#evil" data-i18n="nav_evil">Про Evil Man</a></li>
+                <li><a href="FunToyShop.html#gallery" data-i18n="nav_gallery">Галерея</a></li>
+                <li><a href="FunToyShop.html#contacts" data-i18n="nav_contacts">Контакты</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <section id="catalog">
+            <h2 data-i18n="cat_title">Каталог игрушек</h2>
+            <p data-i18n="cat_desc">Семь злых игрушек. Каждая — со своим характером. Нажмите «В корзину» — и она ваша.</p>
+            <div class="products-grid" id="productsGrid"></div>
+        </section>
+    </main>
+
+    <aside class="sidebar">
+        <h2 data-i18n="evil_word">Слово Evil Man</h2>
+        <p><b>Im Evil</b></p>
+        <pre>      -Says the Evil man</pre>
+        <p data-i18n="evil_sales">Не забудьте: при покупке двух — третья в подарок 🎁</p>
+    </aside>
+
+    <footer class="site-footer">
+        <address>
+            <span data-i18n="footer_dev">Разработчик:</span> Shpil_ma<br>
+            Email: <a href="mailto:DONTsendMEemail@gmail.com">DONTsendMEemail@gmail.com</a><br>
+            Тел: <a href="tel:88005553535">88005553535</a>
+        </address>
+        <p><small>© 2026 Shpil_ma's EVIL INCORPORATED</small></p>
+        <h2 data-i18n="footer_end">-The end of Shpil_ma's EVIL Shawp</h2>
+    </footer>
+
+    <script>
+    function renderCatalog() {
+        document.getElementById('productsGrid').innerHTML = PRODUCTS.map(p => `
+            <article class="product-card">
+                <div class="p-emoji" style="background:${p.color}2b">${p.emoji}</div>
+                <h3>${getPName(p.id)}</h3>
+                <p class="p-desc">${getPDesc(p.id)}</p>
+                <p class="p-price">${money(p.price)}</p>
+                <div class="card-actions">
+                    <button type="button" data-add-to-cart="${p.id}">${t('btn_add_cart')}</button>
+                    <a class="btn-link" href="toy.html?id=${p.id}">${t('btn_more')}</a>
+                </div>
+            </article>
+        `).join('');
+    }
+    document.addEventListener('DOMContentLoaded', renderCatalog);
+    </script>
+</body>
+</html>
