@@ -1,7 +1,5 @@
-/* ===== Google Fonts ===== */
 @import url('https://fonts.googleapis.com/css2?family=Mountains+of+Christmas:wght@700&family=Roboto:wght@400;500&display=swap');
 
-/* ===== Базовые сбросы ===== */
 * {
     box-sizing: border-box;
     margin: 0;
@@ -12,13 +10,11 @@ body {
     font-family: 'Roboto', sans-serif;
     color: #2a1414;
     background-color: #fff8f0;
-    /* отступы под конфетные трости */
     padding: 0 60px;
     overflow-x: hidden;
     line-height: 1.6;
 }
 
-/* КОНФЕТНЫЕ ТРОСТИ ПО БОКАМ */
 body::before,
 body::after {
     content: "";
@@ -37,14 +33,12 @@ body::after {
 body::before { left: 0; }
 body::after  { right: 0; }
 
-/* ШАПКА САЙТА */
 .site-header {
     background: #0b3d2e;
     color: #fff;
     border-bottom: 5px solid #d32f2f;
 }
 
-/* Christmas deco сверху */
 .deco-top {
     width: 100%;
     overflow: hidden;
@@ -58,7 +52,6 @@ body::after  { right: 0; }
     display: block;
 }
 
-/* Логотип и название */
 .header-box {
     position: relative;
     text-align: center;
@@ -76,7 +69,7 @@ body::after  { right: 0; }
     justify-content: center;
     gap: 12px;
     letter-spacing: 2px;
-    flex-wrap: wrap; /* чтобы на мобильных переносилось красиво */
+    flex-wrap: wrap;
 }
 
 .header-box h1 img {
@@ -85,9 +78,6 @@ body::after  { right: 0; }
     vertical-align: middle;
 }
 
-/* ============================================================
-   НАВИГАЦИЯ + ПСЕВДОКЛАССЫ
-   ============================================================ */
 .main-nav ul {
     list-style: none;
     display: flex;
@@ -108,13 +98,10 @@ body::after  { right: 0; }
     display: inline-block;
 }
 
-/* :link */
 .main-nav a:link    { color: #fff; background: #d32f2f; }
 
-/* :visited */
 .main-nav a:visited { color: #ffe4b5; background: #a52a2a; }
 
-/* :hover */
 .main-nav a:hover {
     background: #ffd700;
     color: #0b3d2e;
@@ -122,15 +109,11 @@ body::after  { right: 0; }
     transform: translateY(-2px);
 }
 
-/* :active */
 .main-nav a:active {
     background: #b8860b;
     transform: scale(0.95);
 }
 
-/* ============================================================
-   ОСНОВНОЙ КОНТЕНТ
-   ============================================================ */
 main {
     max-width: 900px;
     margin: 30px auto;
@@ -146,9 +129,6 @@ section, article, aside {
     box-shadow: 0 4px 0 #d32f2f;
 }
 
-/* ============================================================
-   ЗАГОЛОВКИ
-   ============================================================ */
 h1, h2, h3 {
     font-family: 'Mountains of Christmas', cursive;
     color: #0b3d2e;
@@ -167,9 +147,6 @@ h3 { font-size: 1.3em; color: #a52a2a; }
 
 p { margin-bottom: 10px; }
 
-/* ============================================================
-   СПИСКИ
-   ============================================================ */
 ol, ul { margin: 10px 0 15px 25px; }
 li { margin-bottom: 5px; }
 
@@ -178,9 +155,6 @@ ol li::marker {
     font-weight: 700;
 }
 
-/* ============================================================
-   БЛОК <pre>
-   ============================================================ */
 pre {
     background: #fff8f0;
     padding: 15px;
@@ -192,9 +166,6 @@ pre {
     margin: 10px 0;
 }
 
-/* ============================================================
-   КНОПКА
-   ============================================================ */
 button {
     font-family: 'Mountains of Christmas', cursive;
     font-size: 1.1em;
@@ -209,9 +180,6 @@ button {
 button:hover  { background: #ffd700; color: #0b3d2e; }
 button:active { transform: scale(0.95); }
 
-/* ============================================================
-   ГАЛЕРЕЯ
-   ============================================================ */
 figure {
     margin: 15px 0;
     text-align: center;
@@ -231,18 +199,12 @@ figcaption {
     font-style: italic;
 }
 
-/* ============================================================
-   ССЫЛКИ
-   ============================================================ */
 main a {
     color: #a52a2a;
     text-decoration: underline;
 }
 main a:hover { color: #d32f2f; }
 
-/* ============================================================
-   БОКОВАЯ ПАНЕЛЬ
-   ============================================================ */
 .sidebar {
     max-width: 900px;
     margin: 0 auto 25px;
@@ -253,9 +215,6 @@ main a:hover { color: #d32f2f; }
     box-shadow: 0 4px 0 #d32f2f;
 }
 
-/* ============================================================
-   ПОДВАЛ
-   ============================================================ */
 .site-footer {
     background: #0b3d2e;
     color: #fff;
@@ -281,17 +240,11 @@ main a:hover { color: #d32f2f; }
     margin-top: 15px;
 }
 
-/* ============================================================
-   ОТНОШЕНИЯ СЕЛЕКТОРОВ
-   ============================================================ */
 .main-nav > ul > li { display: inline-block; }
 section ol li { color: #2a1414; }
 h2 + p { font-size: 1.05em; color: #0b3d2e; }
 a[target="_blank"] { font-weight: 700; }
 
-/* ============================================================
-   СЕМЬ ИГРУШЕК — ШЕСТИУГОЛЬНИК ИЗ КНОПОК
-   ============================================================ */
 .toys-flower {
     --size:      400px;
     --radius:    150px;
@@ -355,11 +308,6 @@ a[target="_blank"] { font-weight: 700; }
     50% { box-shadow: 0 0 28px #ffd700, 0 0 56px #d32f2f, 0 5px 0 rgba(0, 0, 0, 0.25); }
 }
 
-/* ============================================================
-   МАГАЗИН — ДОБАВЛЕНО (панель, каталог, корзина, аккаунт)
-   ============================================================ */
-
-/* --- Панель инструментов в шапке --- */
 .header-tools {
     display: flex;
     justify-content: center;
@@ -407,7 +355,6 @@ a[target="_blank"] { font-weight: 700; }
 }
 .tool-btn:hover .badge { background: #0b3d2e; color: #ffd700; }
 
-/* --- Ссылка-кнопка --- */
 .btn-link {
     display: inline-block;
     font-family: 'Mountains of Christmas', cursive;
@@ -428,11 +375,9 @@ a[target="_blank"] { font-weight: 700; }
     transform: translateY(-2px);
 }
 
-/* --- CTA-строка --- */
 .cta-row { text-align: center; margin-top: 20px; }
 .toys-hint { text-align: center; color: #a52a2a; font-style: italic; margin-bottom: 5px; }
 
-/* --- Сетка товаров --- */
 .products-grid {
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
@@ -459,11 +404,9 @@ a[target="_blank"] { font-weight: 700; }
 .card-actions { display: flex; flex-direction: column; gap: 8px; }
 .card-actions .btn-link { font-size: 1em; padding: 8px 16px; }
 
-/* --- Хлебные крошки --- */
 .breadcrumbs { font-size: .9em; color: #6b5252; margin-bottom: 18px; }
 .breadcrumbs a { color: #a52a2a; }
 
-/* --- Страница товара --- */
 .product-hero { display: flex; gap: 30px; align-items: flex-start; flex-wrap: wrap; }
 .ph-emoji { font-size: 7em; line-height: 1; padding: 30px 40px; border-radius: 18px; border: 4px solid #0b3d2e; box-shadow: 0 5px 0 #d32f2f; }
 .ph-info { flex: 1; min-width: 240px; }
@@ -471,12 +414,10 @@ a[target="_blank"] { font-weight: 700; }
 .ph-info .p-price { font-size: 1.6em; }
 .buy-box { margin-top: 10px; display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
 
-/* --- Выбор количества --- */
 .qty-picker { display: inline-flex; align-items: center; gap: 6px; }
 .qty-picker button { width: 42px; height: 42px; padding: 0; font-size: 1.2em; display: flex; align-items: center; justify-content: center; }
 .qty-picker input { width: 70px; text-align: center; }
 
-/* --- Поля ввода --- */
 .auth-form input, .qty-picker input, .ci-qty input {
     font-family: 'Roboto', sans-serif;
     font-size: 1em;
@@ -495,7 +436,6 @@ a[target="_blank"] { font-weight: 700; }
 .auth-form input { width: 100%; }
 .ci-qty input { width: 58px; text-align: center; padding: 6px; }
 
-/* --- Корзина --- */
 .cart-item {
     display: grid;
     grid-template-columns: 60px 1fr auto auto auto;
@@ -536,7 +476,6 @@ a[target="_blank"] { font-weight: 700; }
 .order-success { text-align: center; padding: 30px 15px; border: 3px dashed #4CAF50; border-radius: 12px; background: #f1f8e9; }
 .order-success h3 { color: #2e7d32; font-size: 1.8em; }
 
-/* --- Аккаунт: вкладки и формы --- */
 .tabs { display: flex; gap: 10px; margin-bottom: 22px; flex-wrap: wrap; }
 .tab { background: #fff; color: #0b3d2e; border: 2px solid #0b3d2e; }
 .tab:hover { background: #ffe9a8; color: #0b3d2e; }
@@ -547,12 +486,10 @@ a[target="_blank"] { font-weight: 700; }
 .form-msg { min-height: 1.2em; font-size: .92em; color: #d32f2f; margin: 0; }
 .form-msg.ok { color: #2e7d32; }
 
-/* --- Личный кабинет --- */
 .profile-card { background: #fff8f0; border: 2px solid #0b3d2e; border-radius: 12px; padding: 18px 22px; margin-bottom: 20px; }
 .order-row { display: grid; grid-template-columns: 1fr auto auto; gap: 14px; padding: 10px 14px; border-left: 4px solid #d32f2f; background: #fff8f0; border-radius: 8px; margin-bottom: 10px; font-size: .95em; }
 .order-row strong { color: #d32f2f; }
 
-/* --- Уведомление (toast) --- */
 .toast {
     position: fixed;
     left: 50%;
@@ -565,7 +502,7 @@ a[target="_blank"] { font-weight: 700; }
     border: 2px solid #ffd700;
     font-weight: 500;
     opacity: 0;
-    pointer-events: none; /* По умолчанию клики проходят сквозь */
+    pointer-events: none;
     transition: opacity .3s, transform .3s;
     z-index: 2000;
     max-width: 90vw;
@@ -575,7 +512,6 @@ a[target="_blank"] { font-weight: 700; }
     opacity: 1; 
     transform: translate(-50%, 0); 
 }
-/* Если уведомление кликабельное (корзина) — разрешаем клики */
 .toast.clickable {
     pointer-events: auto;
     cursor: pointer;
@@ -584,7 +520,6 @@ a[target="_blank"] { font-weight: 700; }
     background: #14523c;
 }
 
-/* --- Выпадающий список языков --- */
 .lang-switch {
     margin-left: 10px;
     display: inline-flex;
@@ -619,9 +554,6 @@ a[target="_blank"] { font-weight: 700; }
     color: #fff;
 }
 
-/* ============================================================
-   АДАПТИВ
-   ============================================================ */
 @media (max-width: 700px) {
     body { padding: 0 25px; }
     body::before, body::after { width: 25px; }
@@ -649,9 +581,6 @@ a[target="_blank"] { font-weight: 700; }
     .cart-summary { text-align: center; }
     .cart-summary button { margin: 6px; }
     .order-row { grid-template-columns: 1fr; gap: 4px; }
-    /* ============================================================
-   ПЕРЕКЛЮЧАТЕЛЬ ЯЗЫКОВ
-   ============================================================ */
 .lang-switch {
     display: inline-flex;
     gap: 5px;
@@ -684,20 +613,15 @@ a[target="_blank"] { font-weight: 700; }
 }
 }
 
-/* ============================================================
-   ТЁМНАЯ ТЕМА
-   ============================================================ */
 body.dark-theme {
     background-color: #1a1a1a;
     color: #e0e0e0;
 }
 
-/* Шапка */
 body.dark-theme .site-header {
     background: #0d0d0d;
 }
 
-/* Карточки, секции, сайдбар */
 body.dark-theme section,
 body.dark-theme article,
 body.dark-theme aside,
@@ -713,20 +637,17 @@ body.dark-theme .order-row {
     box-shadow: 0 4px 0 #111;
 }
 
-/* Текст заголовков */
 body.dark-theme h1, 
 body.dark-theme h2, 
 body.dark-theme h3,
 body.dark-theme .header-box h1 {
-    color: #ffd700; /* Оставляем золотой цвет для контраста */
+    color: #ffd700;
 }
 
-/* Ссылки в основном тексте */
 body.dark-theme main a {
     color: #ff8a80;
 }
 
-/* Поля ввода (формы входа/регистрации) */
 body.dark-theme .auth-form input, 
 body.dark-theme .qty-picker input, 
 body.dark-theme .ci-qty input {
@@ -735,17 +656,24 @@ body.dark-theme .ci-qty input {
     border-color: #555;
 }
 
-/* Поля ввода при фокусе */
 body.dark-theme .auth-form input:focus {
     border-color: #ffd700;
     box-shadow: 0 0 0 3px rgba(255, 215, 0, 0.2);
 }
 
-/* Плашки уведомлений */
 body.dark-theme .notice {
     background: #333;
     color: #fff;
 }
 body.dark-theme .notice a {
     color: #ffd700;
+}
+.main-nav.sub-nav ul {
+    padding: 0 0 22px;
+    gap: 10px;
+}
+
+.main-nav.sub-nav a {
+    padding: 7px 18px;
+    font-size: 0.92em;
 }

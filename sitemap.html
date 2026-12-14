@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Карта сайта — Shpil_ma's EVIL Toy Shop</title>
+    <link rel="icon" href="ShopGuyFace.png" sizes="16x16" type="image/x-icon">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Mountains+of+Christmas:wght@700&family=Roboto:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="FunStyle.css">
+    <script src="app.js" defer></script>
+    <style>
+        .sitemap-tree { display:flex; flex-direction:column; gap:14px; margin-top:18px; }
+        .sm-node { display:flex; align-items:center; gap:12px; padding:12px 18px; border:3px solid #0b3d2e; border-radius:12px; background:#fff8f0; box-shadow:0 4px 0 #d32f2f; }
+        .sm-node.main { background:#0b3d2e; color:#ffd700; }
+        .sm-node.main a { color:#ffd700 !important; }
+        .sm-node .sm-ico { font-size:1.8em; }
+        .sm-node .sm-title { font-family:'Mountains of Christmas',cursive; font-size:1.25em; }
+        .sm-node .sm-desc { font-size:.85em; color:#6b5252; }
+        .sm-arrow { text-align:center; font-size:1.5em; color:#d32f2f; }
+        .sm-children { display:grid; grid-template-columns:repeat(auto-fit,minmax(190px,1fr)); gap:12px; margin-left:24px; border-left:3px dashed #d32f2f; padding-left:18px; }
+        .transitions-table { width:100%; border-collapse:collapse; margin-top:14px; font-size:.92em; }
+        .transitions-table th, .transitions-table td { border:2px solid #0b3d2e; padding:8px 10px; text-align:left; }
+        .transitions-table th { background:#0b3d2e; color:#ffd700; }
+        .transitions-table tr:nth-child(even) td { background:#fff8f0; }
+        body.dark-theme .sm-node { background:#333; color:#e0e0e0; border-color:#555; }
+        body.dark-theme .sm-node.main { background:#0b3d2e; color:#ffd700; }
+        body.dark-theme .transitions-table td { background:#262626; color:#e0e0e0; }
+    </style>
+</head>
+<body>
+    <header class="site-header">
+        <div class="deco-top"><img src="Chirstmas deco.png" alt="Christmas decoration"></div>
+        <div class="header-box"><h1>Shpil_ma's <img src="EVIL.gif" alt="EVIL GIF"> Toy Shop</h1></div>
+        <div class="header-tools">
+            <a class="tool-btn" href="toys.html" data-i18n="btn_catalog">🎁 Каталог</a>
+            <a class="tool-btn" href="cart.html"><span data-i18n="btn_cart">🛒 Корзина</span> <span class="badge" data-cart-count>0</span></a>
+            <a class="tool-btn" href="account.html" data-account-label>👤 Войти</a>
+        </div>
+        <nav class="main-nav">
+            <ul>
+                <li><a href="index.html#toys" data-i18n="toys_title">Наши игрушки</a></li>
+                <li><a href="index.html#evil" data-i18n="nav_evil">Про Evil Man</a></li>
+                <li><a href="index.html#gallery" data-i18n="nav_gallery">Галерея</a></li>
+                <li><a href="index.html#contacts" data-i18n="nav_contacts">Контакты</a></li>
+            </ul>
+        </nav>
+        <nav class="main-nav sub-nav">
+            <ul>
+                <li><a href="about.html" data-i18n="nav_about">О нас</a></li>
+                <li><a href="delivery.html" data-i18n="nav_delivery">Доставка</a></li>
+                <li><a href="sitemap.html" data-i18n="nav_sitemap">Карта сайта</a></li>
+                <li><a href="docs.html" data-i18n="nav_docs">Документация</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <section id="sitemapSection">
+            <h2 data-i18n="sitemap_title">Карта сайта</h2>
+            <p data-i18n="sitemap_desc">Все страницы магазина и переходы между ними.</p>
+
+            <h3 data-i18n="sitemap_main_h">Иерархия страниц</h3>
+            <div class="sitemap-tree">
+                <div class="sm-node main">
+                    <span class="sm-ico">🏠</span>
+                    <div>
+                        <div class="sm-title"><a href="index.html">index.html</a></div>
+                        <div class="sm-desc" data-i18n="sitemap_home">Главная — витрина магазина</div>
+                    </div>
+                </div>
+                <div class="sm-arrow">↓</div>
+                <div class="sm-children">
+                    <div class="sm-node"><span class="sm-ico">🎁</span><div><div class="sm-title"><a href="toys.html">toys.html</a></div><div class="sm-desc" data-i18n="sitemap_catalog">Каталог</div></div></div>
+                    <div class="sm-node"><span class="sm-ico">🧸</span><div><div class="sm-title"><a href="toy.html?id=red">toy.html?id=…</a></div><div class="sm-desc" data-i18n="sitemap_product">Карточка товара</div></div></div>
+                    <div class="sm-node"><span class="sm-ico">🛒</span><div><div class="sm-title"><a href="cart.html">cart.html</a></div><div class="sm-desc" data-i18n="sitemap_cart">Корзина</div></div></div>
+                    <div class="sm-node"><span class="sm-ico">👤</span><div><div class="sm-title"><a href="account.html">account.html</a></div><div class="sm-desc" data-i18n="sitemap_account">Личный кабинет</div></div></div>
+                    <div class="sm-node"><span class="sm-ico">📖</span><div><div class="sm-title"><a href="about.html">about.html</a></div><div class="sm-desc" data-i18n="sitemap_about">О Evil Man</div></div></div>
+                    <div class="sm-node"><span class="sm-ico">🚚</span><div><div class="sm-title"><a href="delivery.html">delivery.html</a></div><div class="sm-desc" data-i18n="sitemap_delivery">Доставка</div></div></div>
+                    <div class="sm-node"><span class="sm-ico">🗺️</span><div><div class="sm-title"><a href="sitemap.html">sitemap.html</a></div><div class="sm-desc" data-i18n="sitemap_self">Карта сайта</div></div></div>
+                    <div class="sm-node"><span class="sm-ico">📚</span><div><div class="sm-title"><a href="docs.html">docs.html</a></div><div class="sm-desc" data-i18n="sitemap_docs">Документация</div></div></div>
+                    <div class="sm-node"><span class="sm-ico">🚫</span><div><div class="sm-title"><a href="404.html">404.html</a></div><div class="sm-desc" data-i18n="sitemap_404">Страница не найдена</div></div></div>
+                </div>
+            </div>
+        </section>
+
+        <section id="transitionsSection">
+            <h2 data-i18n="sitemap_table_h">Таблица переходов</h2>
+            <table class="transitions-table">
+                <thead><tr><th data-i18n="sm_from">Откуда</th><th data-i18n="sm_to">Куда</th><th data-i18n="sm_via">Как</th></tr></thead>
+                <tbody>
+                    <tr><td>index.html</td><td>toys.html</td><td data-i18n="sm_via_btn_full_catalog">btn_full_catalog / nav</td></tr>
+                    <tr><td>index.html</td><td>toy.html?id=red</td><td data-i18n="sm_via_toy_main">toy-main (7 игрушек)</td></tr>
+                    <tr><td>index.html</td><td>cart.html</td><td data-i18n="sm_via_badge">header-tools badge</td></tr>
+                    <tr><td>toys.html</td><td>toy.html?id=X</td><td data-i18n="sm_via_more">кнопка «Подробнее»</td></tr>
+                    <tr><td>toy.html</td><td>cart.html</td><td data-i18n="sm_via_to_cart">«Перейти в корзину»</td></tr>
+                    <tr><td>toy.html</td><td>toys.html</td><td data-i18n="sm_via_bread">breadcrumbs</td></tr>
+                    <tr><td>cart.html</td><td>account.html?next=cart.html</td><td data-i18n="sm_via_notice">«войдите» в notice</td></tr>
+                    <tr><td>account.html</td><td>index.html</td><td data-i18n="sm_via_next">nextUrl (после логина)</td></tr>
+                    <tr><td>account.html</td><td>cart.html</td><td data-i18n="sm_via_next_cart">next=cart.html</td></tr>
+                    <tr><td>любая</td><td>sitemap.html</td><td data-i18n="sm_via_nav">nav</td></tr>
+                    <tr><td>любая</td><td>about.html</td><td data-i18n="sm_via_nav">nav</td></tr>
+                    <tr><td>любая</td><td>delivery.html</td><td data-i18n="sm_via_nav">nav</td></tr>
+                    <tr><td>любая</td><td>docs.html</td><td data-i18n="sm_via_nav">nav</td></tr>
+                    <tr><td>любая (несущ.)</td><td>404.html</td><td data-i18n="sm_via_404">ошибка</td></tr>
+                </tbody>
+            </table>
+        </section>
+    </main>
+
+    <aside class="sidebar">
+        <h2 data-i18n="evil_word">Слово Evil Man</h2>
+        <p><b>Im Evil</b></p>
+        <pre>      -Says the Evil man</pre>
+    </aside>
+
+    <footer class="site-footer">
+        <address>
+            <span data-i18n="footer_dev">Разработчик:</span> Shpil_ma<br>
+            Email: <a href="mailto:DONTsendMEemail@gmail.com">DONTsendMEemail@gmail.com</a><br>
+            <span data-i18n="footer_phone">Телефон:</span> <a href="tel:88005553535">88005553535</a>
+        </address>
+        <p><small>© 2026 Shpil_ma's EVIL INCORPORATED</small></p>
+        <h2 data-i18n="footer_end">-The end of Shpil_ma's EVIL Shawp</h2>
+    </footer>
+</body>
+</html>

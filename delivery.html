@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Доставка и оплата — Shpil_ma's EVIL Toy Shop</title>
+    <link rel="icon" href="ShopGuyFace.png" sizes="16x16" type="image/x-icon">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Mountains+of+Christmas:wght@700&family=Roboto:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="FunStyle.css">
+    <script src="app.js" defer></script>
+</head>
+<body>
+    <header class="site-header">
+        <div class="deco-top"><img src="Chirstmas deco.png" alt="Christmas decoration"></div>
+        <div class="header-box"><h1>Shpil_ma's <img src="EVIL.gif" alt="EVIL GIF"> Toy Shop</h1></div>
+        <div class="header-tools">
+            <a class="tool-btn" href="toys.html" data-i18n="btn_catalog">🎁 Каталог</a>
+            <a class="tool-btn" href="cart.html"><span data-i18n="btn_cart">🛒 Корзина</span> <span class="badge" data-cart-count>0</span></a>
+            <a class="tool-btn" href="account.html" data-account-label>👤 Войти</a>
+        </div>
+        <nav class="main-nav">
+            <ul>
+                <li><a href="index.html#toys" data-i18n="toys_title">Наши игрушки</a></li>
+                <li><a href="index.html#evil" data-i18n="nav_evil">Про Evil Man</a></li>
+                <li><a href="index.html#gallery" data-i18n="nav_gallery">Галерея</a></li>
+                <li><a href="index.html#contacts" data-i18n="nav_contacts">Контакты</a></li>
+            </ul>
+        </nav>
+        <nav class="main-nav sub-nav">
+            <ul>
+                <li><a href="about.html" data-i18n="nav_about">О нас</a></li>
+                <li><a href="delivery.html" data-i18n="nav_delivery">Доставка</a></li>
+                <li><a href="sitemap.html" data-i18n="nav_sitemap">Карта сайта</a></li>
+                <li><a href="docs.html" data-i18n="nav_docs">Документация</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <section id="deliveryHero">
+            <nav class="breadcrumbs">
+                <a href="index.html" data-i18n="bread_main">Главная</a> /
+                <span data-i18n="nav_delivery">Доставка</span>
+            </nav>
+            <h2 data-i18n="delivery_title">Доставка и оплата</h2>
+            <p data-i18n="delivery_lead">Честно предупреждаем: мы не доставляем. Мы отдаём. Лично. Злобно.</p>
+        </section>
+
+        <article id="deliveryOptions">
+            <h2 data-i18n="delivery_options_h">Способы получения</h2>
+            <div class="products-grid">
+                <div class="product-card">
+                    <div class="p-emoji">🚶</div>
+                    <h3 data-i18n="delivery_opt1_h">Самовывоз</h3>
+                    <p class="p-desc" data-i18n="delivery_opt1_p">Из магазина. Evil Man лично вручит игрушку с максимально злобным лицом.</p>
+                    <p class="p-price" data-i18n="delivery_opt1_price">Бесплатно</p>
+                </div>
+                <div class="product-card">
+                    <div class="p-emoji">👹</div>
+                    <h3 data-i18n="delivery_opt2_h">Личная передача</h3>
+                    <p class="p-desc" data-i18n="delivery_opt2_p">Evil Man приедет сам. Время и место согласовываются в переписке. Опозданий не прощает.</p>
+                    <p class="p-price" data-i18n="delivery_opt2_price">100 ₽ (за злость)</p>
+                </div>
+                <div class="product-card">
+                    <div class="p-emoji">🌌</div>
+                    <h3 data-i18n="delivery_opt3_h">Телепортация</h3>
+                    <p class="p-desc" data-i18n="delivery_opt3_p">Только для игрушек с уровнем EVIL выше 9000. Работает через Глорку-Флоркамвиль.</p>
+                    <p class="p-price" data-i18n="delivery_opt3_price">∞ ₽</p>
+                </div>
+            </div>
+        </article>
+
+        <article id="payment">
+            <h2 data-i18n="delivery_payment_h">Оплата</h2>
+            <ul>
+                <li data-i18n="delivery_pay1">Наличными при получении (Evil Man не даёт сдачи. Никогда.)</li>
+                <li data-i18n="delivery_pay2">Картой (только если карта выглядит злой)</li>
+                <li data-i18n="delivery_pay3">Добрыми делами (не принимается)</li>
+            </ul>
+            <p class="cta-row">
+                <a class="btn-link" href="toys.html" data-i18n="btn_full_catalog">Перейти в полный каталог →</a>
+                <a class="btn-link" href="cart.html" data-i18n="btn_to_cart">Перейти в корзину</a>
+            </p>
+        </article>
+    </main>
+
+    <aside class="sidebar">
+        <h2 data-i18n="evil_word">Слово Evil Man</h2>
+        <p><b>Im Evil</b></p>
+        <pre>      -Says the Evil man</pre>
+        <p data-i18n="evil_delivery">Заказы мы не доставляем. Мы их отдаём. Лично. Злобно.</p>
+    </aside>
+
+    <footer class="site-footer">
+        <address>
+            <span data-i18n="footer_dev">Разработчик:</span> Shpil_ma<br>
+            Email: <a href="mailto:DONTsendMEemail@gmail.com">DONTsendMEemail@gmail.com</a><br>
+            <span data-i18n="footer_phone">Телефон:</span> <a href="tel:88005553535">88005553535</a>
+        </address>
+        <p><small>© 2026 Shpil_ma's EVIL INCORPORATED</small></p>
+        <h2 data-i18n="footer_end">-The end of Shpil_ma's EVIL Shawp</h2>
+    </footer>
+</body>
+</html>

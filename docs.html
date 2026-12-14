@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Документация — Shpil_ma's EVIL Toy Shop</title>
+    <link rel="icon" href="ShopGuyFace.png" sizes="16x16" type="image/x-icon">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Mountains+of+Christmas:wght@700&family=Roboto:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="FunStyle.css">
+    <script src="app.js" defer></script>
+    <style>
+        .wireframe { border:3px dashed #0b3d2e; border-radius:12px; padding:12px; background:#fff8f0; margin:16px 0; }
+        .wf-row { display:flex; gap:8px; margin-bottom:8px; }
+        .wf-box { flex:1; border:2px solid #d32f2f; border-radius:8px; padding:8px; text-align:center; font-size:.82em; background:#fff; color:#2a1414; }
+        .wf-box.header { background:#0b3d2e; color:#ffd700; border-color:#ffd700; }
+        .wf-box.sidebar { background:#e8f5e9; }
+        .wf-box.footer { background:#0b3d2e; color:#ffd700; }
+        .wf-box.small { flex:.4; }
+        .wf-box.big { flex:2; }
+        .wf-label { font-family:'Mountains of Christmas',cursive; font-weight:700; color:#0b3d2e; margin:6px 0; font-size:1em; }
+        .flow { display:flex; flex-direction:column; gap:6px; margin:16px 0; }
+        .flow-row { display:flex; align-items:center; gap:8px; flex-wrap:wrap; }
+        .flow-node { padding:8px 14px; border:2px solid #0b3d2e; border-radius:20px; background:#d32f2f; color:#fff; font-weight:700; font-size:.85em; }
+        .flow-node.gold { background:#ffd700; color:#0b3d2e; }
+        .flow-node.green { background:#4CAF50; color:#fff; }
+        .flow-node.dark { background:#0b3d2e; color:#ffd700; }
+        .flow-arrow { font-size:1.4em; color:#d32f2f; }
+        .flow-branch { margin-left:20px; border-left:3px dashed #d32f2f; padding-left:14px; }
+        .scenario { border:3px solid #0b3d2e; border-radius:12px; padding:18px; margin:16px 0; background:#fff8f0; box-shadow:0 4px 0 #d32f2f; }
+        .scenario h3 { color:#d32f2f; }
+        .scenario ol { margin-left:22px; }
+        .scenario .meta { font-size:.85em; color:#6b5252; margin-bottom:8px; }
+        .scenario .result { margin-top:10px; padding:8px 12px; background:#e8f5e9; border-left:4px solid #4CAF50; border-radius:6px; font-size:.9em; }
+        .scenario .edge { margin-top:8px; padding:8px 12px; background:#fff3cd; border-left:4px solid #d32f2f; border-radius:6px; font-size:.88em; }
+        body.dark-theme .wireframe,
+        body.dark-theme .scenario { background:#333; color:#e0e0e0; border-color:#555; }
+        body.dark-theme .wf-box { background:#262626; color:#e0e0e0; }
+        body.dark-theme .wf-box.header,
+        body.dark-theme .wf-box.footer { background:#0b3d2e; color:#ffd700; }
+        body.dark-theme .wf-box.sidebar { background:#1a3d2e; }
+        body.dark-theme .scenario .meta { color:#aaa; }
+        body.dark-theme .scenario .result { background:#1a3d2e; color:#e0e0e0; }
+    </style>
+</head>
+<body>
+    <header class="site-header">
+        <div class="deco-top"><img src="Chirstmas deco.png" alt="Christmas decoration"></div>
+        <div class="header-box"><h1>Shpil_ma's <img src="EVIL.gif" alt="EVIL GIF"> Toy Shop</h1></div>
+        <div class="header-tools">
+            <a class="tool-btn" href="toys.html" data-i18n="btn_catalog">🎁 Каталог</a>
+            <a class="tool-btn" href="cart.html"><span data-i18n="btn_cart">🛒 Корзина</span> <span class="badge" data-cart-count>0</span></a>
+            <a class="tool-btn" href="account.html" data-account-label>👤 Войти</a>
+        </div>
+        <nav class="main-nav">
+            <ul>
+                <li><a href="index.html#toys" data-i18n="toys_title">Наши игрушки</a></li>
+                <li><a href="index.html#evil" data-i18n="nav_evil">Про Evil Man</a></li>
+                <li><a href="index.html#gallery" data-i18n="nav_gallery">Галерея</a></li>
+                <li><a href="index.html#contacts" data-i18n="nav_contacts">Контакты</a></li>
+            </ul>
+        </nav>
+        <nav class="main-nav sub-nav">
+            <ul>
+                <li><a href="about.html" data-i18n="nav_about">О нас</a></li>
+                <li><a href="delivery.html" data-i18n="nav_delivery">Доставка</a></li>
+                <li><a href="sitemap.html" data-i18n="nav_sitemap">Карта сайта</a></li>
+                <li><a href="docs.html" data-i18n="nav_docs">Документация</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <section id="docsHero">
+            <h2 data-i18n="docs_title">Документация проекта</h2>
+            <p data-i18n="docs_lead">Макеты интерфейсов, логика навигации и пользовательские сценарии.</p>
+        </section>
+
+        <article id="uiMockups">
+            <h2 data-i18n="docs_ui_h">Макеты пользовательского интерфейса</h2>
+
+            <div class="wf-label" data-i18n="wf1_title">1. Каталог (toys.html)</div>
+            <div class="wireframe">
+                <div class="wf-row"><div class="wf-box header" data-i18n="wf_header_nav">Header + NAV (8 пунктов)</div></div>
+                <div class="wf-row"><div class="wf-box header" data-i18n="wf_header_tools">Header tools: [Каталог][Корзина 0][Войти][🌐][🌙]</div></div>
+                <div class="wf-row"><div class="wf-box sidebar big" data-i18n="wf1_h2">H2: Каталог игрушек<br>desc text</div></div>
+                <div class="wf-row">
+                    <div class="wf-box">🧸<br><span data-i18n="p_blue">Синяя игрушка</span><br>499 ₽<br><span data-i18n="wf_cart_btn">[В корзину]</span></div>
+                    <div class="wf-box">🦄<br><span data-i18n="p_purple">Фиолетовая игрушка</span><br>899 ₽<br><span data-i18n="wf_cart_btn">[В корзину]</span></div>
+                    <div class="wf-box">🐬<br><span data-i18n="p_lightblue">Голубая игрушка</span><br>649 ₽<br><span data-i18n="wf_cart_btn">[В корзину]</span></div>
+                </div>
+                <div class="wf-row"><div class="wf-box sidebar" data-i18n="wf_sidebar_label">SIDEBAR: Слово Evil Man</div></div>
+                <div class="wf-row"><div class="wf-box footer" data-i18n="wf_footer_label">Footer: contacts, ©, -The end</div></div>
+            </div>
+
+            <div class="wf-label" data-i18n="wf2_title">2. Карточка товара (toy.html?id=X)</div>
+            <div class="wireframe">
+                <div class="wf-row"><div class="wf-box header" data-i18n="wf_header_nav">Header + NAV (8 пунктов)</div></div>
+                <div class="wf-row"><div class="wf-box small">breadcrumbs</div><div class="wf-box big">H2: name</div></div>
+                <div class="wf-row">
+                    <div class="wf-box small" data-i18n="wf2_emoji">🎁<br>большой эмодзи</div>
+                    <div class="wf-box big" data-i18n="wf2_info">desc<br><strong>1299 ₽</strong><br>[−][1][+] [В корзину] [→ в корзину]</div>
+                </div>
+                <div class="wf-row"><div class="wf-box sidebar" data-i18n="wf_sidebar_label">SIDEBAR: Слово Evil Man</div></div>
+                <div class="wf-row"><div class="wf-box footer" data-i18n="wf_footer_label">Footer: contacts, ©, -The end</div></div>
+            </div>
+
+            <div class="wf-label" data-i18n="wf3_title">3. Корзина (cart.html)</div>
+            <div class="wireframe">
+                <div class="wf-row"><div class="wf-box header" data-i18n="wf_header_nav">Header + NAV (8 пунктов)</div></div>
+                <div class="wf-row"><div class="wf-box big" data-i18n="wf3_h2">H2: Корзина</div></div>
+                <div class="wf-row"><div class="wf-box">[🧸] name<br>price<br>[−][1][+]</div><div class="wf-box small" data-i18n="wf3_sum">сумма</div><div class="wf-box small">✕</div></div>
+                <div class="wf-row"><div class="wf-box sidebar big" data-i18n="wf3_total">Товаров: N<br>Итого: X ₽<br>[Оформить заказ] [Очистить]</div></div>
+                <div class="wf-row"><div class="wf-box footer" data-i18n="wf_footer_label">Footer: contacts, ©, -The end</div></div>
+            </div>
+
+            <div class="wf-label" data-i18n="wf4_title">4. Личный кабинет (account.html)</div>
+            <div class="wireframe">
+                <div class="wf-row"><div class="wf-box header" data-i18n="wf_header_nav">Header + NAV (8 пунктов)</div></div>
+                <div class="wf-row"><div class="wf-box big" data-i18n="wf4_tabs">[Вход][Регистрация] — tabs</div></div>
+                <div class="wf-row"><div class="wf-box" data-i18n="wf4_fields">Email<br>Пароль<br>[Войти]</div></div>
+                <div class="wf-row"><div class="wf-box sidebar" data-i18n="wf_sidebar_label">SIDEBAR: Слово Evil Man</div></div>
+                <div class="wf-row"><div class="wf-box footer" data-i18n="wf_footer_label">Footer: contacts, ©, -The end</div></div>
+            </div>
+        </article>
+
+        <article id="navLogic">
+            <h2 data-i18n="docs_nav_h">Логика навигации</h2>
+            <p data-i18n="docs_nav_p">Навигация строится на трёх уровнях: главное меню (8 страниц), контекстные ссылки (кнопки/CTA) и параметры URL (next, id, tab).</p>
+
+            <div class="flow">
+                <div class="flow-row"><div class="flow-node dark">index.html</div></div>
+                <div class="flow-row flow-branch">
+                    <div class="flow-node">toys.html</div><span class="flow-arrow">→</span>
+                    <div class="flow-node">toy.html?id=X</div><span class="flow-arrow">→</span>
+                    <div class="flow-node green">cart.html</div>
+                </div>
+                <div class="flow-row flow-branch">
+                    <div class="flow-node gold">account.html</div><span class="flow-arrow">→</span>
+                    <div class="flow-node">next=cart.html</div><span class="flow-arrow">→</span>
+                    <div class="flow-node green">cart.html</div>
+                </div>
+                <div class="flow-row flow-branch">
+                    <div class="flow-node">about.html</div>
+                    <div class="flow-node">delivery.html</div>
+                    <div class="flow-node">sitemap.html</div>
+                    <div class="flow-node">docs.html</div>
+                    <div class="flow-node">404.html</div>
+                </div>
+            </div>
+
+            <h3 data-i18n="docs_rules_h">Правила</h3>
+            <ol>
+                <li data-i18n="docs_rule_1">Главное меню — 8 пунктов, доступно на всех страницах (единый header).</li>
+                <li data-i18n="docs_rule_2">Параметр next в account.html — куда вернуться после входа/регистрации.</li>
+                <li data-i18n="docs_rule_3">Параметр id в toy.html — id товара из PRODUCTS; неизвестный id → «не найдено».</li>
+                <li data-i18n="docs_rule_4">Параметр tab в account.html — открыть сразу вкладку «Регистрация».</li>
+                <li data-i18n="docs_rule_5">localStorage — корзина (ets_cart), пользователи (ets_users), сессия (ets_current), заказы (ets_orders), язык (ets_lang), тема (ets_theme).</li>
+                <li data-i18n="docs_rule_6">Несуществующий URL → 404.html.</li>
+            </ol>
+        </article>
+
+        <article id="scenarios">
+            <h2 data-i18n="docs_scen_h">Пользовательские сценарии</h2>
+
+            <div class="scenario">
+                <h3 data-i18n="sc1_h">Сценарий 1 — Покупка игрушки без регистрации</h3>
+                <p class="meta" data-i18n="sc1_meta">Роль: гость. Цель: положить товар в корзину и попытаться оформить заказ.</p>
+                <ol>
+                    <li data-i18n="sc1_l1">Пользователь открывает <code>index.html</code>.</li>
+                    <li data-i18n="sc1_l2">Кликает по «красной» игрушке в блоке «Семь игрушек» → <code>toast</code> «добавлена в корзину», бейдж = 1.</li>
+                    <li data-i18n="sc1_l3">Клик по <code>toast</code> → переход в <code>cart.html</code>.</li>
+                    <li data-i18n="sc1_l4">Нажимает «Оформить заказ» → <code>notice</code>: «войдите или зарегистрируйтесь».</li>
+                    <li data-i18n="sc1_l5">Переход в <code>account.html?next=cart.html</code>.</li>
+                </ol>
+                <div class="result" data-i18n="sc1_res">Результат: корзина сохранена в <code>ets_cart</code>, пользователь уведомлён о необходимости входа.</div>
+                <div class="edge" data-i18n="sc1_edge">Edge-case: пустая корзина → показывается <code>cartEmpty</code>.</div>
+            </div>
+
+            <div class="scenario">
+                <h3 data-i18n="sc2_h">Сценарий 2 — Регистрация → заказ</h3>
+                <p class="meta" data-i18n="sc2_meta">Роль: новый пользователь. Цель: создать аккаунт и оформить заказ.</p>
+                <ol>
+                    <li data-i18n="sc2_l1"><code>account.html?next=cart.html</code> → вкладка «Регистрация».</li>
+                    <li data-i18n="sc2_l2">Ввод: имя ≥ 2 симв., email по regex, пароль ≥ 4, confirm = пароль.</li>
+                    <li data-i18n="sc2_l3">Submit → <code>registerUser()</code> → запись в <code>ets_users</code> (пароль хэшируется djb2), сессия в <code>ets_current</code>.</li>
+                    <li data-i18n="sc2_l4">Toast «Аккаунт создан», через 600 мс переход на <code>next</code> = <code>cart.html</code>.</li>
+                    <li data-i18n="sc2_l5">На <code>cart.html</code> нажимает «Оформить заказ» → <code>saveOrder()</code> в <code>ets_orders</code>, корзина очищается.</li>
+                    <li data-i18n="sc2_l6">Показан экран «Заказ оформлен! 🎉» + ссылки на каталог и «Мои заказы».</li>
+                </ol>
+                <div class="result" data-i18n="sc2_res">Результат: заказ в <code>ets_orders</code>, отображается в <code>account.html</code>.</div>
+                <div class="edge" data-i18n="sc2_edge">Edge-case: email уже существует → «User exists».</div>
+            </div>
+
+            <div class="scenario">
+                <h3 data-i18n="sc3_h">Сценарий 3 — Просмотр истории заказов</h3>
+                <p class="meta" data-i18n="sc3_meta">Роль: зарегистрированный пользователь. Цель: увидеть свои заказы.</p>
+                <ol>
+                    <li data-i18n="sc3_l1">Пользователь авторизован (сессия в <code>ets_current</code>).</li>
+                    <li data-i18n="sc3_l2">Клик по «👤 Профиль» в шапке → <code>account.html</code>.</li>
+                    <li data-i18n="sc3_l3"><code>renderAccount()</code> показывает <code>profileBox</code>, скрывает <code>authBox</code>.</li>
+                    <li data-i18n="sc3_l4">Фильтр <code>getOrders().filter(o => o.user === user.email)</code>.</li>
+                    <li data-i18n="sc3_l5">Рендер <code>order-row</code>: дата, кол-во, сумма.</li>
+                </ol>
+                <div class="result" data-i18n="sc3_res">Результат: список заказов пользователя (или «Заказов пока нет»).</div>
+                <div class="edge" data-i18n="sc3_edge">Edge-case: пользователь не вошёл → показывается <code>authBox</code>.</div>
+            </div>
+
+            <div class="scenario">
+                <h3 data-i18n="sc4_h">Сценарий 4 — Смена языка и темы (бонус)</h3>
+                <p class="meta" data-i18n="sc4_meta">Роль: любой пользователь. Цель: переключить локаль и тему.</p>
+                <ol>
+                    <li data-i18n="sc4_l1">В шапке <code>#langSelect</code> → выбор <code>en</code> / <code>la</code> / <code>ru</code>.</li>
+                    <li data-i18n="sc4_l2"><code>changeLanguage()</code> обновляет все <code>[data-i18n]</code> и перерисовывает <code>renderCatalog</code>, <code>renderCart</code>, <code>renderProduct</code>, <code>renderAccount</code>.</li>
+                    <li data-i18n="sc4_l3">Значение сохраняется в <code>ets_lang</code>.</li>
+                    <li data-i18n="sc4_l4">Кнопка <code>#themeToggleBtn</code> → <code>body.classList.toggle('dark-theme')</code>, сохранение в <code>ets_theme</code>.</li>
+                </ol>
+                <div class="result" data-i18n="sc4_res">Результат: язык и тема сохраняются между перезагрузками.</div>
+                <div class="edge" data-i18n="sc4_edge">Edge-case: неизвестный язык → <code>changeLanguage</code> игнорирует.</div>
+            </div>
+        </article>
+    </main>
+
+    <aside class="sidebar">
+        <h2 data-i18n="evil_word">Слово Evil Man</h2>
+        <p><b>Im Evil</b></p>
+        <pre>      -Says the Evil man</pre>
+    </aside>
+
+    <footer class="site-footer">
+        <address>
+            <span data-i18n="footer_dev">Разработчик:</span> Shpil_ma<br>
+            Email: <a href="mailto:DONTsendMEemail@gmail.com">DONTsendMEemail@gmail.com</a><br>
+            <span data-i18n="footer_phone">Телефон:</span> <a href="tel:88005553535">88005553535</a>
+        </address>
+        <p><small>© 2026 Shpil_ma's EVIL INCORPORATED</small></p>
+        <h2 data-i18n="footer_end">-The end of Shpil_ma's EVIL Shawp</h2>
+    </footer>
+</body>
+</html>

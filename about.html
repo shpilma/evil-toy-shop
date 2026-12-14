@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>О нас — Shpil_ma's EVIL Toy Shop</title>
+    <link rel="icon" href="ShopGuyFace.png" sizes="16x16" type="image/x-icon">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Mountains+of+Christmas:wght@700&family=Roboto:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="FunStyle.css">
+    <script src="app.js" defer></script>
+</head>
+<body>
+    <header class="site-header">
+        <div class="deco-top"><img src="Chirstmas deco.png" alt="Christmas decoration"></div>
+        <div class="header-box"><h1>Shpil_ma's <img src="EVIL.gif" alt="EVIL GIF"> Toy Shop</h1></div>
+        <div class="header-tools">
+            <a class="tool-btn" href="toys.html" data-i18n="btn_catalog">🎁 Каталог</a>
+            <a class="tool-btn" href="cart.html"><span data-i18n="btn_cart">🛒 Корзина</span> <span class="badge" data-cart-count>0</span></a>
+            <a class="tool-btn" href="account.html" data-account-label>👤 Войти</a>
+        </div>
+        <nav class="main-nav">
+            <ul>
+                <li><a href="index.html#toys" data-i18n="toys_title">Наши игрушки</a></li>
+                <li><a href="index.html#evil" data-i18n="nav_evil">Про Evil Man</a></li>
+                <li><a href="index.html#gallery" data-i18n="nav_gallery">Галерея</a></li>
+                <li><a href="index.html#contacts" data-i18n="nav_contacts">Контакты</a></li>
+            </ul>
+        </nav>
+        <nav class="main-nav sub-nav">
+            <ul>
+                <li><a href="about.html" data-i18n="nav_about">О нас</a></li>
+                <li><a href="delivery.html" data-i18n="nav_delivery">Доставка</a></li>
+                <li><a href="sitemap.html" data-i18n="nav_sitemap">Карта сайта</a></li>
+                <li><a href="docs.html" data-i18n="nav_docs">Документация</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <section id="aboutHero">
+            <nav class="breadcrumbs">
+                <a href="index.html" data-i18n="bread_main">Главная</a> /
+                <span data-i18n="nav_about">О нас</span>
+            </nav>
+            <h2 data-i18n="about_title">Про Evil Man</h2>
+            <p data-i18n="about_lead">Evil Man — не просто продавец. Это философия.</p>
+        </section>
+
+        <article id="story">
+            <h2 data-i18n="about_story_h">История Evil Man</h2>
+            <p data-i18n="about_story_p1">Когда-то Evil Man был добрым. Говорят, это длилось примерно семь секунд.</p>
+            <p data-i18n="about_story_p2">Потом он открыл магазин и решил, что злые игрушки честнее добрых: они хотя бы не притворяются милыми.</p>
+            <p data-i18n="about_story_p3">С тех пор он лично проверяет каждую игрушку на степень злости. Уровень «EVIL» проходит только каждая вторая. Остальные — на выброс.</p>
+        </article>
+
+        <article id="values">
+            <h2 data-i18n="about_values_h">Принципы</h2>
+            <ol>
+                <li data-i18n="about_val_1">Никакой доставки. Только личная передача с максимально злобным выражением лица.</li>
+                <li data-i18n="about_val_2">Цены честные. Скидки — ещё честнее. Доброты — ноль.</li>
+                <li data-i18n="about_val_3">Каждая игрушка умеет обижаться. Это фича, а не баг.</li>
+                <li data-i18n="about_val_4">Регистрация бесплатна. Как и доброта. Но мы этим не пользуемся.</li>
+            </ol>
+        </article>
+
+        <article id="contacts2">
+            <h2 data-i18n="nav_contacts">Контакты</h2>
+            <ul>
+                <li><span data-i18n="footer_dev">Разработчик:</span> Shpil_ma</li>
+                <li>Email: <a href="mailto:DONTsendMEemail@gmail.com">DONTsendMEemail@gmail.com</a></li>
+                <li><span data-i18n="footer_phone">Телефон:</span> <a href="tel:88005553535">88005553535</a></li>
+                <li data-i18n="about_contacts_hours">Режим работы: Пн–Пт 8:00–22:00, Сб–Вс 10:00–20:00, Глорка-Флоркамвиль 82:64–100:64</li>
+            </ul>
+            <p class="cta-row">
+                <a class="btn-link" href="delivery.html" data-i18n="nav_delivery">Доставка →</a>
+                <a class="btn-link" href="toys.html" data-i18n="btn_full_catalog">Перейти в полный каталог →</a>
+            </p>
+        </article>
+    </main>
+
+    <aside class="sidebar">
+        <h2 data-i18n="evil_word">Слово Evil Man</h2>
+        <p><b>Im Evil</b></p>
+        <pre>      -Says the Evil man</pre>
+        <p data-i18n="evil_reg">Регистрация бесплатна. Как и доброта. Но мы этим не пользуемся.</p>
+    </aside>
+
+    <footer class="site-footer">
+        <address>
+            <span data-i18n="footer_dev">Разработчик:</span> Shpil_ma<br>
+            Email: <a href="mailto:DONTsendMEemail@gmail.com">DONTsendMEemail@gmail.com</a><br>
+            <span data-i18n="footer_phone">Телефон:</span> <a href="tel:88005553535">88005553535</a>
+        </address>
+        <p><small>© 2026 Shpil_ma's EVIL INCORPORATED</small></p>
+        <h2 data-i18n="footer_end">-The end of Shpil_ma's EVIL Shawp</h2>
+    </footer>
+</body>
+</html>

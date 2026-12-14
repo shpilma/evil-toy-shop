@@ -1,12 +1,9 @@
-/* ============================================================
-   app.js — Логика магазина + Локализация (RU, EN, LA)
-   ============================================================ */
-
-/* ---------- СЛОВАРИ ПЕРЕВОДОВ ---------- */
 const I18N = {
     ru: {
         nav_home: "Главная", nav_catalog: "Каталог", nav_evil: "Про Evil Man", nav_gallery: "Галерея", nav_cart: "Корзина", nav_account: "Кабинет", nav_toys: "Игрушки", nav_contacts: "Контакты",
+        nav_about: "О нас", nav_delivery: "Доставка", nav_sitemap: "Карта сайта", nav_docs: "Документация",
         btn_catalog: "🎁 Каталог", btn_cart: "🛒 Корзина", btn_login: "👤 Войти", btn_profile: "👤 Профиль",
+        btn_theme_dark: "🌙 Тема", btn_theme_light: "☀️ Тема",
         toys_title: "Наши игрушки", toys_desc1: "Только самые <strong>злые</strong> игрушки в городе!",
         toys_slogan: "Наш слоган: <i>«Играй, пока молодой»</i>, и это <em>очень важно</em>.",
         toys_work: "Мы работаем <u>без выходных</u>. Нам <strong>НЕ</strong> платят. <br>Заходите в любое время!",
@@ -46,11 +43,141 @@ const I18N = {
         d_red: "ГЛАВНАЯ игрушка магазина. Внутри — сюрприз. Сюрприз — злой.",
         d_yellow: "Звезда. Светит ярко, но только для своих. Остальным — тускло.",
         d_green: "Ёлка. Колется. Пахнет Новым годом и небольшим злом.",
-        d_orange: "Лис. Хитрый. Очень хитрый. Чересчур хитрый. Купите его первым."
+        d_orange: "Лис. Хитрый. Очень хитрый. Чересчур хитрый. Купите его первым.",
+
+        about_title: "Про Evil Man",
+        about_lead: "Evil Man — не просто продавец. Это философия.",
+        about_story_h: "История Evil Man",
+        about_story_p1: "Когда-то Evil Man был добрым. Говорят, это длилось примерно семь секунд.",
+        about_story_p2: "Потом он открыл магазин и решил, что злые игрушки честнее добрых: они хотя бы не притворяются милыми.",
+        about_story_p3: "С тех пор он лично проверяет каждую игрушку на степень злости. Уровень «EVIL» проходит только каждая вторая. Остальные — на выброс.",
+        about_values_h: "Принципы",
+        about_val_1: "Никакой доставки. Только личная передача с максимально злобным выражением лица.",
+        about_val_2: "Цены честные. Скидки — ещё честнее. Доброты — ноль.",
+        about_val_3: "Каждая игрушка умеет обижаться. Это фича, а не баг.",
+        about_val_4: "Регистрация бесплатна. Как и доброта. Но мы этим не пользуемся.",
+        about_contacts_hours: "Режим работы: Пн–Пт 8:00–22:00, Сб–Вс 10:00–20:00, Глорка-Флоркамвиль 82:64–100:64",
+
+        delivery_title: "Доставка и оплата",
+        delivery_lead: "Честно предупреждаем: мы не доставляем. Мы отдаём. Лично. Злобно.",
+        delivery_options_h: "Способы получения",
+        delivery_opt1_h: "Самовывоз",
+        delivery_opt1_p: "Из магазина. Evil Man лично вручит игрушку с максимально злобным лицом.",
+        delivery_opt1_price: "Бесплатно",
+        delivery_opt2_h: "Личная передача",
+        delivery_opt2_p: "Evil Man приедет сам. Время и место согласовываются в переписке. Опозданий не прощает.",
+        delivery_opt2_price: "100 ₽ (за злость)",
+        delivery_opt3_h: "Телепортация",
+        delivery_opt3_p: "Только для игрушек с уровнем EVIL выше 9000. Работает через Глорку-Флоркамвиль.",
+        delivery_opt3_price: "∞ ₽",
+        delivery_payment_h: "Оплата",
+        delivery_pay1: "Наличными при получении (Evil Man не даёт сдачи. Никогда.)",
+        delivery_pay2: "Картой (только если карта выглядит злой)",
+        delivery_pay3: "Добрыми делами (не принимается)",
+
+        sitemap_title: "Карта сайта",
+        sitemap_desc: "Все страницы магазина и переходы между ними.",
+        sitemap_main_h: "Иерархия страниц",
+        sitemap_home: "Главная — витрина магазина",
+        sitemap_catalog: "Каталог", sitemap_product: "Карточка товара",
+        sitemap_cart: "Корзина", sitemap_account: "Личный кабинет",
+        sitemap_about: "О Evil Man", sitemap_delivery: "Доставка",
+        sitemap_self: "Карта сайта", sitemap_docs: "Документация", sitemap_404: "Страница не найдена",
+        sitemap_table_h: "Таблица переходов",
+        sm_from: "Откуда", sm_to: "Куда", sm_via: "Как",
+        sm_via_btn_full_catalog: "btn_full_catalog / nav",
+        sm_via_toy_main: "toy-main (7 игрушек)",
+        sm_via_badge: "header-tools badge",
+        sm_via_more: "кнопка «Подробнее»",
+        sm_via_to_cart: "«Перейти в корзину»",
+        sm_via_bread: "breadcrumbs",
+        sm_via_notice: "«войдите» в notice",
+        sm_via_next: "nextUrl (после логина)",
+        sm_via_next_cart: "next=cart.html",
+        sm_via_nav: "nav",
+        sm_via_404: "ошибка",
+
+        docs_title: "Документация проекта",
+        docs_lead: "Макеты интерфейсов, логика навигации и пользовательские сценарии.",
+        docs_ui_h: "Макеты пользовательского интерфейса",
+        docs_nav_h: "Логика навигации",
+        docs_nav_p: "Навигация строится на трёх уровнях: главное меню (8 страниц), контекстные ссылки (кнопки/CTA) и параметры URL (next, id, tab).",
+        docs_scen_h: "Пользовательские сценарии",
+        docs_rules_h: "Правила",
+        docs_rule_1: "Главное меню — 8 пунктов, доступно на всех страницах (единый header).",
+        docs_rule_2: "Параметр next в account.html — куда вернуться после входа/регистрации.",
+        docs_rule_3: "Параметр id в toy.html — id товара из PRODUCTS; неизвестный id → «не найдено».",
+        docs_rule_4: "Параметр tab в account.html — открыть сразу вкладку «Регистрация».",
+        docs_rule_5: "localStorage — корзина (ets_cart), пользователи (ets_users), сессия (ets_current), заказы (ets_orders), язык (ets_lang), тема (ets_theme).",
+        docs_rule_6: "Несуществующий URL → 404.html.",
+
+        wf_header_nav: "Header + NAV (8 пунктов)",
+        wf_header_tools: "Header tools: [Каталог][Корзина 0][Войти][🌐][🌙]",
+        wf_cart_btn: "[В корзину]",
+        wf_sidebar_label: "SIDEBAR: Слово Evil Man",
+        wf_footer_label: "Footer: contacts, ©, -The end",
+        wf1_title: "1. Каталог (toys.html)",
+        wf1_h2: "H2: Каталог игрушек<br>desc text",
+        wf2_title: "2. Карточка товара (toy.html?id=X)",
+        wf2_emoji: "🎁<br>большой эмодзи",
+        wf2_info: "desc<br><strong>1299 ₽</strong><br>[−][1][+] [В корзину] [→ в корзину]",
+        wf3_title: "3. Корзина (cart.html)",
+        wf3_h2: "H2: Корзина",
+        wf3_sum: "сумма",
+        wf3_total: "Товаров: N<br>Итого: X ₽<br>[Оформить заказ] [Очистить]",
+        wf4_title: "4. Личный кабинет (account.html)",
+        wf4_tabs: "[Вход][Регистрация] — tabs",
+        wf4_fields: "Email<br>Пароль<br>[Войти]",
+
+        sc1_h: "Сценарий 1 — Покупка игрушки без регистрации",
+        sc1_meta: "Роль: гость. Цель: положить товар в корзину и попытаться оформить заказ.",
+        sc1_l1: "Пользователь открывает <code>index.html</code>.",
+        sc1_l2: "Кликает по «красной» игрушке в блоке «Семь игрушек» → <code>toast</code> «добавлена в корзину», бейдж = 1.",
+        sc1_l3: "Клик по <code>toast</code> → переход в <code>cart.html</code>.",
+        sc1_l4: "Нажимает «Оформить заказ» → <code>notice</code>: «войдите или зарегистрируйтесь».",
+        sc1_l5: "Переход в <code>account.html?next=cart.html</code>.",
+        sc1_res: "Результат: корзина сохранена в <code>ets_cart</code>, пользователь уведомлён о необходимости входа.",
+        sc1_edge: "Edge-case: пустая корзина → показывается <code>cartEmpty</code>.",
+
+        sc2_h: "Сценарий 2 — Регистрация → заказ",
+        sc2_meta: "Роль: новый пользователь. Цель: создать аккаунт и оформить заказ.",
+        sc2_l1: "<code>account.html?next=cart.html</code> → вкладка «Регистрация».",
+        sc2_l2: "Ввод: имя ≥ 2 симв., email по regex, пароль ≥ 4, confirm = пароль.",
+        sc2_l3: "Submit → <code>registerUser()</code> → запись в <code>ets_users</code> (пароль хэшируется djb2), сессия в <code>ets_current</code>.",
+        sc2_l4: "Toast «Аккаунт создан», через 600 мс переход на <code>next</code> = <code>cart.html</code>.",
+        sc2_l5: "На <code>cart.html</code> нажимает «Оформить заказ» → <code>saveOrder()</code> в <code>ets_orders</code>, корзина очищается.",
+        sc2_l6: "Показан экран «Заказ оформлен! 🎉» + ссылки на каталог и «Мои заказы».",
+        sc2_res: "Результат: заказ в <code>ets_orders</code>, отображается в <code>account.html</code>.",
+        sc2_edge: "Edge-case: email уже существует → «User exists».",
+
+        sc3_h: "Сценарий 3 — Просмотр истории заказов",
+        sc3_meta: "Роль: зарегистрированный пользователь. Цель: увидеть свои заказы.",
+        sc3_l1: "Пользователь авторизован (сессия в <code>ets_current</code>).",
+        sc3_l2: "Клик по «👤 Профиль» в шапке → <code>account.html</code>.",
+        sc3_l3: "<code>renderAccount()</code> показывает <code>profileBox</code>, скрывает <code>authBox</code>.",
+        sc3_l4: "Фильтр <code>getOrders().filter(o => o.user === user.email)</code>.",
+        sc3_l5: "Рендер <code>order-row</code>: дата, кол-во, сумма.",
+        sc3_res: "Результат: список заказов пользователя (или «Заказов пока нет»).",
+        sc3_edge: "Edge-case: пользователь не вошёл → показывается <code>authBox</code>.",
+
+        sc4_h: "Сценарий 4 — Смена языка и темы (бонус)",
+        sc4_meta: "Роль: любой пользователь. Цель: переключить локаль и тему.",
+        sc4_l1: "В шапке <code>#langSelect</code> → выбор <code>en</code> / <code>la</code> / <code>ru</code>.",
+        sc4_l2: "<code>changeLanguage()</code> обновляет все <code>[data-i18n]</code> и перерисовывает <code>renderCatalog</code>, <code>renderCart</code>, <code>renderProduct</code>, <code>renderAccount</code>.",
+        sc4_l3: "Значение сохраняется в <code>ets_lang</code>.",
+        sc4_l4: "Кнопка <code>#themeToggleBtn</code> → <code>body.classList.toggle('dark-theme')</code>, сохранение в <code>ets_theme</code>.",
+        sc4_res: "Результат: язык и тема сохраняются между перезагрузками.",
+        sc4_edge: "Edge-case: неизвестный язык → <code>changeLanguage</code> игнорирует.",
+
+        notfound_title: "404 — Страница не найдена",
+        notfound_text: "Evil Man не нашёл эту страницу и очень этому рад. Он не любит, когда что-то находят."
     },
+
     en: {
         nav_home: "Home", nav_catalog: "Catalog", nav_evil: "About Evil Man", nav_gallery: "Gallery", nav_cart: "Cart", nav_account: "Account", nav_toys: "Toys", nav_contacts: "Contacts",
+        nav_about: "About", nav_delivery: "Delivery", nav_sitemap: "Sitemap", nav_docs: "Documentation",
         btn_catalog: "🎁 Catalog", btn_cart: "🛒 Cart", btn_login: "👤 Log in", btn_profile: "👤 Profile",
+        btn_theme_dark: "🌙 Theme", btn_theme_light: "☀️ Theme",
         toys_title: "Our toys", toys_desc1: "Only the most <strong>EVIL</strong> toys in town!",
         toys_slogan: "Our slogan: <i>“Play while you're young”</i>, and it's <em>very important</em>.",
         toys_work: "We work <u>without days off</u>. We are <strong>NOT</strong> paid. <br>Come anytime!",
@@ -90,11 +217,141 @@ const I18N = {
         d_red: "The MAIN toy of the shop. There's a surprise inside. The surprise is evil.",
         d_yellow: "Star. Shines bright, but only for its own. For others — dim.",
         d_green: "Christmas tree. Prickly. Smells like New Year and a bit of evil.",
-        d_orange: "Fox. Sly. Very sly. Too sly. Buy it first."
+        d_orange: "Fox. Sly. Very sly. Too sly. Buy it first.",
+
+        about_title: "About Evil Man",
+        about_lead: "Evil Man is not just a shopkeeper. He is a philosophy.",
+        about_story_h: "The Story of Evil Man",
+        about_story_p1: "Once Evil Man was kind. They say it lasted about seven seconds.",
+        about_story_p2: "Then he opened a shop and decided that evil toys are more honest than good ones: at least they don't pretend to be cute.",
+        about_story_p3: "Since then he personally checks every toy for its level of evil. Only every second one passes the “EVIL” grade. The rest are thrown away.",
+        about_values_h: "Principles",
+        about_val_1: "No delivery. Only personal handover with the most evil facial expression possible.",
+        about_val_2: "Prices are honest. Discounts are even more honest. Kindness — zero.",
+        about_val_3: "Every toy knows how to take offence. That's a feature, not a bug.",
+        about_val_4: "Registration is free. Just like kindness. But we don't use it.",
+        about_contacts_hours: "Working hours: Mon–Fri 8:00–22:00, Sat–Sun 10:00–20:00, Glorca-Florkamville 82:64–100:64",
+
+        delivery_title: "Delivery and Payment",
+        delivery_lead: "Honest warning: we don't deliver. We hand over. Personally. Evilly.",
+        delivery_options_h: "Pickup options",
+        delivery_opt1_h: "Self-pickup",
+        delivery_opt1_p: "From the shop. Evil Man will personally hand you the toy with the most evil face possible.",
+        delivery_opt1_price: "Free",
+        delivery_opt2_h: "Personal handover",
+        delivery_opt2_p: "Evil Man will come himself. Time and place are agreed in chat. He does not forgive being late.",
+        delivery_opt2_price: "100 RUB (for evilness)",
+        delivery_opt3_h: "Teleportation",
+        delivery_opt3_p: "Only for toys with EVIL level over 9000. Works via Glorca-Florkamville.",
+        delivery_opt3_price: "∞ RUB",
+        delivery_payment_h: "Payment",
+        delivery_pay1: "Cash on receipt (Evil Man never gives change. Ever.)",
+        delivery_pay2: "By card (only if the card looks evil)",
+        delivery_pay3: "Good deeds (not accepted)",
+
+        sitemap_title: "Sitemap",
+        sitemap_desc: "All shop pages and transitions between them.",
+        sitemap_main_h: "Page hierarchy",
+        sitemap_home: "Home — shop showcase",
+        sitemap_catalog: "Catalog", sitemap_product: "Product page",
+        sitemap_cart: "Cart", sitemap_account: "Account",
+        sitemap_about: "About Evil Man", sitemap_delivery: "Delivery",
+        sitemap_self: "Sitemap", sitemap_docs: "Documentation", sitemap_404: "Page not found",
+        sitemap_table_h: "Transitions table",
+        sm_from: "From", sm_to: "To", sm_via: "How",
+        sm_via_btn_full_catalog: "btn_full_catalog / nav",
+        sm_via_toy_main: "toy-main (7 toys)",
+        sm_via_badge: "header-tools badge",
+        sm_via_more: "“Details” button",
+        sm_via_to_cart: "“Go to cart”",
+        sm_via_bread: "breadcrumbs",
+        sm_via_notice: "“log in” in notice",
+        sm_via_next: "nextUrl (after login)",
+        sm_via_next_cart: "next=cart.html",
+        sm_via_nav: "nav",
+        sm_via_404: "error",
+
+        docs_title: "Project documentation",
+        docs_lead: "UI mockups, navigation logic, and user scenarios.",
+        docs_ui_h: "User Interface Mockups",
+        docs_nav_h: "Navigation Logic",
+        docs_nav_p: "Navigation is built on three levels: main menu (8 pages), contextual links (buttons/CTAs), and URL parameters (next, id, tab).",
+        docs_scen_h: "User Scenarios",
+        docs_rules_h: "Rules",
+        docs_rule_1: "Main menu — 8 items, available on all pages (single header).",
+        docs_rule_2: "Parameter next in account.html — where to return after login/registration.",
+        docs_rule_3: "Parameter id in toy.html — product id from PRODUCTS; unknown id → “not found”.",
+        docs_rule_4: "Parameter tab in account.html — open “Register” tab immediately.",
+        docs_rule_5: "localStorage — cart (ets_cart), users (ets_users), session (ets_current), orders (ets_orders), language (ets_lang), theme (ets_theme).",
+        docs_rule_6: "Non-existent URL → 404.html.",
+
+        wf_header_nav: "Header + NAV (8 items)",
+        wf_header_tools: "Header tools: [Catalog][Cart 0][Log in][🌐][🌙]",
+        wf_cart_btn: "[Add to cart]",
+        wf_sidebar_label: "SIDEBAR: Evil Man's word",
+        wf_footer_label: "Footer: contacts, ©, -The end",
+        wf1_title: "1. Catalog (toys.html)",
+        wf1_h2: "H2: Toy catalog<br>desc text",
+        wf2_title: "2. Product page (toy.html?id=X)",
+        wf2_emoji: "🎁<br>big emoji",
+        wf2_info: "desc<br><strong>1299 RUB</strong><br>[−][1][+] [Add to cart] [→ to cart]",
+        wf3_title: "3. Cart (cart.html)",
+        wf3_h2: "H2: Cart",
+        wf3_sum: "sum",
+        wf3_total: "Items: N<br>Total: X RUB<br>[Checkout] [Clear]",
+        wf4_title: "4. Account (account.html)",
+        wf4_tabs: "[Log in][Register] — tabs",
+        wf4_fields: "Email<br>Password<br>[Log in]",
+
+        sc1_h: "Scenario 1 — Buying a toy without registration",
+        sc1_meta: "Role: guest. Goal: add a toy to cart and try to checkout.",
+        sc1_l1: "User opens <code>index.html</code>.",
+        sc1_l2: "Clicks the “red” toy in the “Seven toys” block → <code>toast</code> “added to cart”, badge = 1.",
+        sc1_l3: "Clicks <code>toast</code> → goes to <code>cart.html</code>.",
+        sc1_l4: "Clicks “Checkout” → <code>notice</code>: “log in or register”.",
+        sc1_l5: "Goes to <code>account.html?next=cart.html</code>.",
+        sc1_res: "Result: cart saved in <code>ets_cart</code>, user notified to log in.",
+        sc1_edge: "Edge-case: empty cart → <code>cartEmpty</code> is shown.",
+
+        sc2_h: "Scenario 2 — Registration → order",
+        sc2_meta: "Role: new user. Goal: create an account and place an order.",
+        sc2_l1: "<code>account.html?next=cart.html</code> → “Register” tab.",
+        sc2_l2: "Input: name ≥ 2 chars, email by regex, password ≥ 4, confirm = password.",
+        sc2_l3: "Submit → <code>registerUser()</code> → record in <code>ets_users</code> (password hashed with djb2), session in <code>ets_current</code>.",
+        sc2_l4: "Toast “Account created”, after 600 ms redirect to <code>next</code> = <code>cart.html</code>.",
+        sc2_l5: "On <code>cart.html</code> clicks “Checkout” → <code>saveOrder()</code> in <code>ets_orders</code>, cart cleared.",
+        sc2_l6: "Shows “Order placed! 🎉” screen + links to catalog and “My orders”.",
+        sc2_res: "Result: order in <code>ets_orders</code>, displayed in <code>account.html</code>.",
+        sc2_edge: "Edge-case: email already exists → “User exists”.",
+
+        sc3_h: "Scenario 3 — Viewing order history",
+        sc3_meta: "Role: registered user. Goal: see own orders.",
+        sc3_l1: "User is logged in (session in <code>ets_current</code>).",
+        sc3_l2: "Clicks “👤 Profile” in header → <code>account.html</code>.",
+        sc3_l3: "<code>renderAccount()</code> shows <code>profileBox</code>, hides <code>authBox</code>.",
+        sc3_l4: "Filter <code>getOrders().filter(o => o.user === user.email)</code>.",
+        sc3_l5: "Render <code>order-row</code>: date, qty, total.",
+        sc3_res: "Result: user's order list (or “No orders yet”).",
+        sc3_edge: "Edge-case: user not logged in → <code>authBox</code> shown.",
+
+        sc4_h: "Scenario 4 — Language and theme switch (bonus)",
+        sc4_meta: "Role: any user. Goal: switch locale and theme.",
+        sc4_l1: "In header <code>#langSelect</code> → select <code>en</code> / <code>la</code> / <code>ru</code>.",
+        sc4_l2: "<code>changeLanguage()</code> updates all <code>[data-i18n]</code> and re-renders <code>renderCatalog</code>, <code>renderCart</code>, <code>renderProduct</code>, <code>renderAccount</code>.",
+        sc4_l3: "Value saved in <code>ets_lang</code>.",
+        sc4_l4: "Button <code>#themeToggleBtn</code> → <code>body.classList.toggle('dark-theme')</code>, saved in <code>ets_theme</code>.",
+        sc4_res: "Result: language and theme persist across reloads.",
+        sc4_edge: "Edge-case: unknown language → <code>changeLanguage</code> ignores.",
+
+        notfound_title: "404 — Page not found",
+        notfound_text: "Evil Man didn't find this page and is very happy about it. He doesn't like it when things are found."
     },
+
     la: {
         nav_home: "Domus", nav_catalog: "Catalogus", nav_evil: "De Evil Man", nav_gallery: "Pinacotheca", nav_cart: "Cartella", nav_account: "Ratio", nav_toys: "Nugae", nav_contacts: "Contactus",
+        nav_about: "De nobis", nav_delivery: "Traditio", nav_sitemap: "Tabula situs", nav_docs: "Documenta",
         btn_catalog: "🎁 Catalogus", btn_cart: "🛒 Cartella", btn_login: "👤 Intra", btn_profile: "👤 Profilium",
+        btn_theme_dark: "🌙 Thēma", btn_theme_light: "☀️ Thēma",
         toys_title: "Nugas nostrae", toys_desc1: "Tantum nugas <strong>malignissimas</strong> in urbe!",
         toys_slogan: "Nostra sententia: <i>«Lude, dum iuvenis es»</i>, et hoc est <em>valde magni momenti</em>.",
         toys_work: "Laboramus <u>sine diebus festis</u>. Nobis <strong>NON</strong> solvitur. <br>Veni quolibet tempore!",
@@ -134,11 +391,137 @@ const I18N = {
         d_red: "NUGA principalis tabernae. Intus — mirum. Mirum — malignum.",
         d_yellow: "Stella. Lucet clare, sed solum suis. Ceteris — obscure.",
         d_green: "Arbor natalicia. Pungit. Olet Annum Novum et malum parvum.",
-        d_orange: "Vulpes. Callida. Valde callida. Nimis callida. Eam primam eme."
+        d_orange: "Vulpes. Callida. Valde callida. Nimis callida. Eam primam eme.",
+
+        about_title: "De Evil Man",
+        about_lead: "Evil Man non solum venditor est. Philosophia est.",
+        about_story_h: "Historia Evil Man",
+        about_story_p1: "Olim Evil Man benignus erat. Dicunt hoc septem fere secundas duravit.",
+        about_story_p2: "Deinde tabernam aperuit et statuit nugas malignas honestiores esse quam bonas: saltem non simulant se bellas esse.",
+        about_story_p3: "Ex eo tempore ipse omnem nugam gradum malignitatis probat. Gradum «EVIL» tantum altera quaeque transit. Ceterae abiciuntur.",
+        about_values_h: "Principia",
+        about_val_1: "Nulla traditio. Tantum traditio personalis vultu quam malignissimo.",
+        about_val_2: "Pretia honesta sunt. Deminutiones honestiores. Benignitas — nihil.",
+        about_val_3: "Quaeque nuga offendi potest. Hoc est proprietas, non vitium.",
+        about_val_4: "Inscriptio gratuita est. Sicut benignitas. Sed ea non utimur.",
+        about_contacts_hours: "Horae laboris: Lun–Ven 8:00–22:00, Sat–Dom 10:00–20:00, Glorca-Florkamvilla 82:64–100:64",
+
+        delivery_title: "Traditio et Solutio",
+        delivery_lead: "Honeste monemus: non tradimus. Damus. Personaliter. Maligne.",
+        delivery_options_h: "Modi accipiendi",
+        delivery_opt1_h: "Collectio propria",
+        delivery_opt1_p: "Ex taberna. Evil Man ipse nugam vultu quam malignissimo tradet.",
+        delivery_opt1_price: "Gratis",
+        delivery_opt2_h: "Traditio personalis",
+        delivery_opt2_p: "Evil Man ipse veniet. Tempus et locus in colloquio conveniuntur. Sero venientibus non ignoscit.",
+        delivery_opt2_price: "100 RUB (pro malignitate)",
+        delivery_opt3_h: "Teleportatio",
+        delivery_opt3_p: "Tantum pro nugis gradus EVIL super 9000. Per Glorcam-Florkamvillam operatur.",
+        delivery_opt3_price: "∞ RUB",
+        delivery_payment_h: "Solutio",
+        delivery_pay1: "Nummis in accipiendo (Evil Man numquam reddit mutuum. Numquam.)",
+        delivery_pay2: "Charta (tantum si charta maligna videtur)",
+        delivery_pay3: "Bonis factis (non accipitur)",
+
+        sitemap_title: "Tabula situs",
+        sitemap_desc: "Omnes paginae tabernae et transitus inter eas.",
+        sitemap_main_h: "Hierarchia paginarum",
+        sitemap_home: "Domus — ostentatio tabernae",
+        sitemap_catalog: "Catalogus", sitemap_product: "Pagina nugae",
+        sitemap_cart: "Cartella", sitemap_account: "Ratio personalis",
+        sitemap_about: "De Evil Man", sitemap_delivery: "Traditio",
+        sitemap_self: "Tabula situs", sitemap_docs: "Documenta", sitemap_404: "Pagina non inventa",
+        sitemap_table_h: "Tabula transitionum",
+        sm_from: "Unde", sm_to: "Quo", sm_via: "Quomodo",
+        sm_via_btn_full_catalog: "btn_full_catalog / nav",
+        sm_via_toy_main: "toy-main (7 nugae)",
+        sm_via_badge: "header-tools badge",
+        sm_via_more: "Bulla «Plura»",
+        sm_via_to_cart: "«Ad cartellam ire»",
+        sm_via_bread: "breadcrumbs",
+        sm_via_notice: "«intra» in nuntio",
+        sm_via_next: "nextUrl (post introitum)",
+        sm_via_next_cart: "next=cart.html",
+        sm_via_nav: "nav",
+        sm_via_404: "error",
+
+        docs_title: "Documenta propositi",
+        docs_lead: "Exempla interfaciei, logica navigationis et scenaria usorum.",
+        docs_ui_h: "Exempla interfaciei usoris",
+        docs_nav_h: "Logica navigationis",
+        docs_nav_p: "Navigatio tribus gradibus aedificatur: menu principale (8 paginae), nexus contextuales (bullae/CTA) et parametri URL (next, id, tab).",
+        docs_scen_h: "Scenaria usorum",
+        docs_rules_h: "Regulae",
+        docs_rule_1: "Menu principale — 8 partes, in omnibus paginis praesto (unum caput).",
+        docs_rule_2: "Parametrum next in account.html — quo redire post introitum/inscriptionem.",
+        docs_rule_3: "Parametrum id in toy.html — id nugae ex PRODUCTS; id ignotum → «non inventa».",
+        docs_rule_4: "Parametrum tab in account.html — statim tabulam «Inscribe te» aperire.",
+        docs_rule_5: "localStorage — cartella (ets_cart), usores (ets_users), sessio (ets_current), mandata (ets_orders), lingua (ets_lang), thema (ets_theme).",
+        docs_rule_6: "URL non exstans → 404.html.",
+
+        wf_header_nav: "Header + NAV (8 partes)",
+        wf_header_tools: "Header tools: [Catalogus][Cartella 0][Intra][🌐][🌙]",
+        wf_cart_btn: "[In cartellam]",
+        wf_sidebar_label: "SIDEBAR: Verbum Evil Man",
+        wf_footer_label: "Footer: contactus, ©, -The end",
+        wf1_title: "1. Catalogus (toys.html)",
+        wf1_h2: "H2: Catalogus nugarum<br>desc text",
+        wf2_title: "2. Pagina nugae (toy.html?id=X)",
+        wf2_emoji: "🎁<br>emoji magnum",
+        wf2_info: "desc<br><strong>1299 RUB</strong><br>[−][1][+] [In cartellam] [→ ad cartellam]",
+        wf3_title: "3. Cartella (cart.html)",
+        wf3_h2: "H2: Cartella",
+        wf3_sum: "summa",
+        wf3_total: "Res: N<br>Summa: X RUB<br>[Perfice mandatum] [Purgare]",
+        wf4_title: "4. Ratio personalis (account.html)",
+        wf4_tabs: "[Intra][Inscribe te] — tabulae",
+        wf4_fields: "Inscriptio<br>Tessera<br>[Intra]",
+
+        sc1_h: "Scenarium 1 — Emere nugam sine inscriptione",
+        sc1_meta: "Persona: hospes. Finis: nugam in cartellam ponere et mandatum perficere conari.",
+        sc1_l1: "Usor <code>index.html</code> aperit.",
+        sc1_l2: "Premit nugam «rubram» in sectione «Septem nugae» → <code>toast</code> «in cartellam addita», nota = 1.",
+        sc1_l3: "Premit <code>toast</code> → ad <code>cart.html</code> it.",
+        sc1_l4: "Premit «Perfice mandatum» → <code>notice</code>: «intra vel inscribe te».",
+        sc1_l5: "Ad <code>account.html?next=cart.html</code> it.",
+        sc1_res: "Eventus: cartella in <code>ets_cart</code> servata, usor monetur ut intret.",
+        sc1_edge: "Edge-case: cartella inanis → <code>cartEmpty</code> ostenditur.",
+
+        sc2_h: "Scenarium 2 — Inscriptio → mandatum",
+        sc2_meta: "Persona: novus usor. Finis: rationem creare et mandatum facere.",
+        sc2_l1: "<code>account.html?next=cart.html</code> → tabula «Inscribe te».",
+        sc2_l2: "Input: nomen ≥ 2 litterae, email per regex, tessera ≥ 4, confirma = tessera.",
+        sc2_l3: "Submit → <code>registerUser()</code> → nota in <code>ets_users</code> (tessera djb2 hashata), sessio in <code>ets_current</code>.",
+        sc2_l4: "Toast «Ratio creata», post 600 ms ad <code>next</code> = <code>cart.html</code>.",
+        sc2_l5: "In <code>cart.html</code> premit «Perfice mandatum» → <code>saveOrder()</code> in <code>ets_orders</code>, cartella purgatur.",
+        sc2_l6: "Ostenditur «Mandatum perfectum! 🎉» + nexus ad catalogum et «Mandata mea».",
+        sc2_res: "Eventus: mandatum in <code>ets_orders</code>, in <code>account.html</code> monstratur.",
+        sc2_edge: "Edge-case: email iam exstat → «User exists».",
+
+        sc3_h: "Scenarium 3 — Historia mandatorum",
+        sc3_meta: "Persona: usor inscriptus. Finis: sua mandata videre.",
+        sc3_l1: "Usor intravit (sessio in <code>ets_current</code>).",
+        sc3_l2: "Premit «👤 Profilium» in capite → <code>account.html</code>.",
+        sc3_l3: "<code>renderAccount()</code> ostendit <code>profileBox</code>, celat <code>authBox</code>.",
+        sc3_l4: "Filtrum <code>getOrders().filter(o => o.user === user.email)</code>.",
+        sc3_l5: "Render <code>order-row</code>: dies, quantitas, summa.",
+        sc3_res: "Eventus: index mandatorum usoris (vel «Nulla mandata adhuc»).",
+        sc3_edge: "Edge-case: usor non intravit → <code>authBox</code> ostenditur.",
+
+        sc4_h: "Scenarium 4 — Mutatio linguae et thematis (bonus)",
+        sc4_meta: "Persona: quilibet usor. Finis: linguam et thema mutare.",
+        sc4_l1: "In capite <code>#langSelect</code> → elige <code>en</code> / <code>la</code> / <code>ru</code>.",
+        sc4_l2: "<code>changeLanguage()</code> omnia <code>[data-i18n]</code> renovat et <code>renderCatalog</code>, <code>renderCart</code>, <code>renderProduct</code>, <code>renderAccount</code> iterum pingit.",
+        sc4_l3: "Valor in <code>ets_lang</code> servatur.",
+        sc4_l4: "Bulla <code>#themeToggleBtn</code> → <code>body.classList.toggle('dark-theme')</code>, in <code>ets_theme</code> servatur.",
+        sc4_res: "Eventus: lingua et thema post relectionem manent.",
+        sc4_edge: "Edge-case: lingua ignota → <code>changeLanguage</code> neglegit.",
+
+        notfound_title: "404 — Pagina non inventa",
+        notfound_text: "Evil Man hanc paginam non invenit et valde gaudet. Non amat cum aliquid invenitur."
     }
 };
 
-/* ---------- ТОВАРЫ ---------- */
 const PRODUCTS = [
     { id:'blue',      color:'#2196F3', emoji:'🧸', price:499 },
     { id:'purple',    color:'#9C27B0', emoji:'🦄', price:899 },
@@ -149,18 +532,24 @@ const PRODUCTS = [
     { id:'orange',    color:'#FF9800', emoji:'🦊', price:599 }
 ];
 
-/* ---------- ЯЗЫК ---------- */
 let currentLang = localStorage.getItem('ets_lang') || 'ru';
 
 function t(key) {
     return I18N[currentLang][key] || I18N['ru'][key] || key;
 }
 
+function updateThemeBtnLabel() {
+    const themeBtn = document.getElementById('themeToggleBtn');
+    if (!themeBtn) return;
+    const isDark = document.body.classList.contains('dark-theme');
+    themeBtn.innerHTML = isDark ? t('btn_theme_light') : t('btn_theme_dark');
+}
+
 function changeLanguage(lang) {
     if (!I18N[lang]) return;
     currentLang = lang;
     localStorage.setItem('ets_lang', lang);
-    
+
     const select = document.getElementById('langSelect');
     if (select) select.value = lang;
 
@@ -174,22 +563,20 @@ function changeLanguage(lang) {
         el.placeholder = t(key);
     });
 
-    // Перерисовываем динамические компоненты
     if (typeof renderCatalog === 'function') renderCatalog();
     if (typeof renderCart === 'function') renderCart();
     if (typeof renderProduct === 'function') renderProduct();
     if (typeof renderAccount === 'function') renderAccount();
-    
-    updateAccountWidget(); // Обновляем кнопку Войти/Профиль
+
+    updateAccountWidget();
+    updateThemeBtnLabel();
 }
 
-/* ---------- МЕЛОЧИ ---------- */
 function money(n){ return Number(n).toLocaleString(currentLang === 'ru' ? 'ru-RU' : 'en-US') + (currentLang === 'ru' ? ' ₽' : ' RUB'); }
 function productById(id){ return PRODUCTS.find(p => p.id === id) || null; }
 function getPName(id){ return t('p_' + id); }
 function getPDesc(id){ return t('d_' + id); }
 
-/* ---------- УВЕДОМЛЕНИЯ (TOAST) ---------- */
 function toast(msg, isCart = false) {
     let toastEl = document.getElementById('etsToast');
     if (!toastEl){
@@ -198,7 +585,7 @@ function toast(msg, isCart = false) {
         toastEl.className = 'toast';
         document.body.appendChild(toastEl);
     }
-    
+
     if (isCart) {
         toastEl.innerHTML = `<span>${msg}</span> <br> <span style="text-decoration:underline; font-size:0.9em; margin-top:5px; display:inline-block;">${t('toast_go_cart')}</span>`;
         toastEl.onclick = () => window.location.href = 'cart.html';
@@ -208,13 +595,12 @@ function toast(msg, isCart = false) {
         toastEl.onclick = null;
         toastEl.classList.remove('clickable');
     }
-    
+
     toastEl.classList.add('show');
     clearTimeout(toastEl._timer);
     toastEl._timer = setTimeout(() => toastEl.classList.remove('show'), 3500);
 }
 
-/* ---------- КОРЗИНА ---------- */
 const CART_KEY    = 'ets_cart';
 const USERS_KEY   = 'ets_users';
 const CURRENT_KEY = 'ets_current';
@@ -255,7 +641,6 @@ function cartTotal(){
     return sum;
 }
 
-/* ---------- АККАУНТ ---------- */
 function hashPass(str){ let h = 5381; for (let i = 0; i < str.length; i++){ h = ((h << 5) + h) + str.charCodeAt(i); h |= 0; } return 'h' + (h >>> 0).toString(36); }
 function getUsers(){ try { return JSON.parse(localStorage.getItem(USERS_KEY)) || []; } catch(e){ return []; } }
 function saveUsers(users){ localStorage.setItem(USERS_KEY, JSON.stringify(users)); }
@@ -279,11 +664,9 @@ function loginUser(email, pass){
 }
 function logoutUser(){ localStorage.removeItem(CURRENT_KEY); updateAccountWidget(); }
 
-/* ---------- ЗАКАЗЫ ---------- */
 function getOrders(){ try { return JSON.parse(localStorage.getItem(ORDERS_KEY)) || []; } catch(e){ return []; } }
 function saveOrder(order){ const all = getOrders(); all.unshift(order); localStorage.setItem(ORDERS_KEY, JSON.stringify(all)); }
 
-/* ---------- ОБНОВЛЕНИЕ ШАПКИ ---------- */
 function updateCartBadge(){
     document.querySelectorAll('[data-cart-count]').forEach(el => { el.textContent = cartCount(); });
 }
@@ -294,12 +677,9 @@ function updateAccountWidget(){
     });
 }
 
-/* ---------- ИНИЦИАЛИЗАЦИЯ ---------- */
 document.addEventListener('DOMContentLoaded', () => {
-    // Внедряем выпадающий список языков и кнопку темы
     const tools = document.querySelector('.header-tools');
     if (tools) {
-        // 1. Переключатель языков
         const langSwitch = document.createElement('div');
         langSwitch.className = 'lang-switch';
         langSwitch.innerHTML = `
@@ -317,41 +697,27 @@ document.addEventListener('DOMContentLoaded', () => {
             changeLanguage(e.target.value);
         });
 
-        // 2. Переключатель тёмной/светлой темы
         const themeBtn = document.createElement('button');
         themeBtn.className = 'tool-btn';
         themeBtn.id = 'themeToggleBtn';
-        
-        // Проверяем сохраненную тему при загрузке страницы
+
         if (localStorage.getItem('ets_theme') === 'dark') {
             document.body.classList.add('dark-theme');
-            themeBtn.innerHTML = '☀️ Тема';
-        } else {
-            themeBtn.innerHTML = '🌙 Тема';
         }
-
         tools.appendChild(themeBtn);
+        updateThemeBtnLabel();
 
-        // Обработчик клика по кнопке смены темы
         themeBtn.addEventListener('click', () => {
             document.body.classList.toggle('dark-theme');
-            
-            if (document.body.classList.contains('dark-theme')) {
-                localStorage.setItem('ets_theme', 'dark');
-                themeBtn.innerHTML = '☀️ Тема';
-            } else {
-                localStorage.setItem('ets_theme', 'light');
-                themeBtn.innerHTML = '🌙 Тема';
-            }
+            localStorage.setItem('ets_theme', document.body.classList.contains('dark-theme') ? 'dark' : 'light');
+            updateThemeBtnLabel();
         });
     }
 
-    // Применяем язык, обновляем счетчики и виджет аккаунта
     changeLanguage(currentLang);
     updateCartBadge();
     updateAccountWidget();
 
-    // Делегирование событий для добавления в корзину
     document.addEventListener('click', (e) => {
         const btn = e.target.closest('[data-add-to-cart]');
         if (!btn) return;
