@@ -8,8 +8,8 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Mountains+of+Christmas:wght@700&family=Roboto:wght@400;500&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="FunStyle.css">
-    <script src="app.js" defer></script>
+    <link rel="stylesheet" href="FunStyle.css?v=6">
+    <script src="app.js?v=6" defer></script>
 </head>
 <body>
     <header class="site-header">
@@ -45,6 +45,7 @@
     <main>
         <section id="accountSection">
             <h2 data-i18n="acc_title">Личный кабинет</h2>
+
             <div id="profileBox" hidden>
                 <div class="profile-card">
                     <p id="profileHi"></p>
@@ -56,6 +57,24 @@
                     <button type="button" id="logoutBtn" data-i18n="acc_logout">Выйти</button>
                     <a class="btn-link" href="toys.html" data-i18n="btn_catalog">В каталог →</a>
                 </p>
+
+                <div id="logoutCaptchaBox" hidden>
+                    <div class="captcha-box">
+                        <label>
+                            <span data-i18n="cap_label">Введите код с картинки</span>
+                            <div class="captcha-display">
+                                <span class="captcha-code" id="logoutCaptchaCode"></span>
+                                <button type="button" class="captcha-refresh" data-captcha-refresh="logout" data-i18n="cap_refresh">↻ Другой код</button>
+                            </div>
+                            <input type="text" id="logoutCaptchaInput" autocomplete="off">
+                        </label>
+                        <p class="form-msg" id="logoutCaptchaMsg"></p>
+                        <p class="cta-row">
+                            <button type="button" id="logoutConfirmBtn" data-i18n="cap_confirm">Подтвердить</button>
+                            <button type="button" id="logoutCancelBtn" class="btn-ghost" data-i18n="cap_cancel">Отмена</button>
+                        </p>
+                    </div>
+                </div>
             </div>
 
             <div id="authBox">
@@ -67,6 +86,16 @@
                 <form id="loginForm" class="auth-form" novalidate>
                     <label><span data-i18n="acc_email_lbl">Email</span> <input type="email" name="email" required placeholder="evil@shop.ru"></label>
                     <label><span data-i18n="acc_pass_lbl">Пароль</span> <input type="password" name="password" required placeholder="••••••"></label>
+                    <div class="captcha-box">
+                        <label>
+                            <span data-i18n="cap_label">Введите код с картинки</span>
+                            <div class="captcha-display">
+                                <span class="captcha-code" id="loginCaptchaCode"></span>
+                                <button type="button" class="captcha-refresh" data-captcha-refresh="login" data-i18n="cap_refresh">↻ Другой код</button>
+                            </div>
+                            <input type="text" name="captcha" autocomplete="off" required>
+                        </label>
+                    </div>
                     <p class="form-msg" id="loginMsg"></p>
                     <button type="submit" data-i18n="acc_login_btn">Войти</button>
                 </form>
@@ -76,6 +105,16 @@
                     <label><span data-i18n="acc_email_lbl">Email</span> <input type="email" name="email" required placeholder="evil@shop.ru"></label>
                     <label><span data-i18n="acc_pass_lbl">Пароль</span> <input type="password" name="password" required minlength="4" placeholder="минимум 4 символа"></label>
                     <label><span data-i18n="acc_confirm_lbl">Повторите пароль</span> <input type="password" name="confirm" required minlength="4" placeholder="ещё раз"></label>
+                    <div class="captcha-box">
+                        <label>
+                            <span data-i18n="cap_label">Введите код с картинки</span>
+                            <div class="captcha-display">
+                                <span class="captcha-code" id="registerCaptchaCode"></span>
+                                <button type="button" class="captcha-refresh" data-captcha-refresh="register" data-i18n="cap_refresh">↻ Другой код</button>
+                            </div>
+                            <input type="text" name="captcha" autocomplete="off" required>
+                        </label>
+                    </div>
                     <p class="form-msg" id="registerMsg"></p>
                     <button type="submit" data-i18n="acc_reg_btn">Зарегистрироваться</button>
                 </form>
@@ -94,24 +133,49 @@
         <address>
             <span data-i18n="footer_dev">Разработчик:</span> Shpil_ma<br>
             Email: <a href="mailto:DONTsendMEemail@gmail.com">DONTsendMEemail@gmail.com</a><br>
-            Тел: <a href="tel:88005553535">88005553535</a>
+            <span data-i18n="footer_phone">Телефон:</span> <a href="tel:88005553535">88005553535</a>
         </address>
         <p><small>© 2026 Shpil_ma's EVIL INCORPORATED</small></p>
         <h2 data-i18n="footer_end">-The end of Shpil_ma's EVIL Shawp</h2>
     </footer>
 
     <script>
+    const CAPTCHA_CHARS = 'abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ';
+
+    function generateCaptchaCode() {
+        const len = 4 + Math.floor(Math.random() * 4);
+        let s = '';
+        for (let i = 0; i < len; i++) {
+            s += CAPTCHA_CHARS[Math.floor(Math.random() * CAPTCHA_CHARS.length)];
+        }
+        return s;
+    }
+
+    function refreshCaptcha(which) {
+        const idMap = {
+            login: 'loginCaptchaCode',
+            register: 'registerCaptchaCode',
+            logout: 'logoutCaptchaCode'
+        };
+        const el = document.getElementById(idMap[which]);
+        if (el) el.textContent = generateCaptchaCode();
+    }
+
+    function refreshAllCaptchas() {
+        refreshCaptcha('login');
+        refreshCaptcha('register');
+        refreshCaptcha('logout');
+    }
+
     function renderAccount(){
-        const params  = new URLSearchParams(location.search);
-        const nextUrl = params.get('next') || 'FunToyShop.html';
         const profileBox = document.getElementById('profileBox');
         const authBox    = document.getElementById('authBox');
-        
         const user = currentUser();
-        if (!user){ 
-            profileBox.hidden = true; 
-            authBox.hidden = false; 
-            return; 
+
+        if (!user){
+            profileBox.hidden = true;
+            authBox.hidden = false;
+            return;
         }
 
         profileBox.hidden = false;
@@ -135,11 +199,17 @@
 
     document.addEventListener('DOMContentLoaded', () => {
         const params  = new URLSearchParams(location.search);
-        const nextUrl = params.get('next') || 'FunToyShop.html';
+        const nextUrl = params.get('next') || 'index.html';
         const loginForm  = document.getElementById('loginForm');
         const regForm    = document.getElementById('registerForm');
         const loginMsg   = document.getElementById('loginMsg');
         const regMsg     = document.getElementById('registerMsg');
+        const logoutBtn          = document.getElementById('logoutBtn');
+        const logoutCaptchaBox   = document.getElementById('logoutCaptchaBox');
+        const logoutCaptchaMsg   = document.getElementById('logoutCaptchaMsg');
+        const logoutCaptchaInput = document.getElementById('logoutCaptchaInput');
+        const logoutConfirmBtn   = document.getElementById('logoutConfirmBtn');
+        const logoutCancelBtn    = document.getElementById('logoutCancelBtn');
 
         function openTab(name){
             document.querySelectorAll('.tab').forEach(t => t.classList.toggle('active', t.dataset.tab === name));
@@ -151,15 +221,33 @@
         document.querySelectorAll('.tab').forEach(t => t.addEventListener('click', () => openTab(t.dataset.tab)));
         if (params.get('tab') === 'register') openTab('register');
 
+        refreshAllCaptchas();
+
+        document.addEventListener('click', (e) => {
+            const refresh = e.target.closest('[data-captcha-refresh]');
+            if (!refresh) return;
+            refreshCaptcha(refresh.dataset.captchaRefresh);
+        });
+
         loginForm.addEventListener('submit', (e) => {
             e.preventDefault();
             const data = new FormData(loginForm);
             const email = (data.get('email') || '').trim();
             const pass  = data.get('password') || '';
+            const capInput = (data.get('captcha') || '').trim();
+            const capCode = document.getElementById('loginCaptchaCode').textContent;
+
             if (!email || !pass){ loginMsg.textContent = t('val_fill_all'); return; }
+            if (capInput !== capCode){
+                loginMsg.textContent = t('cap_wrong');
+                refreshCaptcha('login');
+                const inp = loginForm.querySelector('input[name="captcha"]');
+                if (inp) inp.value = '';
+                return;
+            }
 
             const res = loginUser(email, pass);
-            if (!res.ok){ loginMsg.textContent = res.msg === 'Not found' ? 'Error' : 'Error'; return; }
+            if (!res.ok){ loginMsg.textContent = 'Error'; return; }
             toast(t('toast_welcome'));
             setTimeout(() => location.href = nextUrl, 500);
         });
@@ -171,11 +259,20 @@
             const email = (data.get('email') || '').trim();
             const pass  = data.get('password') || '';
             const conf  = data.get('confirm') || '';
+            const capInput = (data.get('captcha') || '').trim();
+            const capCode = document.getElementById('registerCaptchaCode').textContent;
 
             if (name.length < 2){ regMsg.textContent = t('val_name_short'); return; }
             if (!/^\S+@\S+\.\S+$/.test(email)){ regMsg.textContent = t('val_email_bad'); return; }
             if (pass.length < 4){ regMsg.textContent = t('val_pass_short'); return; }
             if (pass !== conf){ regMsg.textContent = t('val_pass_match'); return; }
+            if (capInput !== capCode){
+                regMsg.textContent = t('cap_wrong');
+                refreshCaptcha('register');
+                const inp = regForm.querySelector('input[name="captcha"]');
+                if (inp) inp.value = '';
+                return;
+            }
 
             const res = registerUser(name, email, pass);
             if (!res.ok){ regMsg.textContent = 'User exists'; return; }
@@ -183,11 +280,38 @@
             setTimeout(() => location.href = nextUrl, 600);
         });
 
-        document.getElementById('logoutBtn').addEventListener('click', () => {
+        logoutBtn.addEventListener('click', () => {
+            logoutCaptchaBox.hidden = false;
+            logoutCaptchaMsg.textContent = '';
+            logoutCaptchaInput.value = '';
+            refreshCaptcha('logout');
+            logoutBtn.disabled = true;
+            logoutCaptchaInput.focus();
+        });
+
+        logoutCancelBtn.addEventListener('click', () => {
+            logoutCaptchaBox.hidden = true;
+            logoutCaptchaMsg.textContent = '';
+            logoutCaptchaInput.value = '';
+            logoutBtn.disabled = false;
+        });
+
+        logoutConfirmBtn.addEventListener('click', () => {
+            const input = logoutCaptchaInput.value.trim();
+            const code = document.getElementById('logoutCaptchaCode').textContent;
+            if (input !== code){
+                logoutCaptchaMsg.textContent = t('cap_wrong');
+                refreshCaptcha('logout');
+                logoutCaptchaInput.value = '';
+                return;
+            }
             logoutUser();
             toast(t('toast_logout'));
+            logoutCaptchaBox.hidden = true;
+            logoutBtn.disabled = false;
             renderAccount();
             openTab('login');
+            refreshAllCaptchas();
         });
 
         renderAccount();

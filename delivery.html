@@ -8,13 +8,17 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Mountains+of+Christmas:wght@700&family=Roboto:wght@400;500&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="FunStyle.css">
-    <script src="app.js" defer></script>
+    <link rel="stylesheet" href="FunStyle.css?v=7">
+    <script src="app.js?v=7" defer></script>
 </head>
 <body>
     <header class="site-header">
-        <div class="deco-top"><img src="Chirstmas deco.png" alt="Christmas decoration"></div>
-        <div class="header-box"><h1>Shpil_ma's <img src="EVIL.gif" alt="EVIL GIF"> Toy Shop</h1></div>
+        <div class="deco-top">
+            <img src="Chirstmas deco.png" alt="Christmas decoration">
+        </div>
+        <div class="header-box">
+            <h1>Shpil_ma's <img src="EVIL.gif" alt="EVIL GIF"> Toy Shop</h1>
+        </div>
         <div class="header-tools">
             <a class="tool-btn" href="toys.html" data-i18n="btn_catalog">🎁 Каталог</a>
             <a class="tool-btn" href="cart.html"><span data-i18n="btn_cart">🛒 Корзина</span> <span class="badge" data-cart-count>0</span></a>
@@ -51,19 +55,19 @@
         <article id="deliveryOptions">
             <h2 data-i18n="delivery_options_h">Способы получения</h2>
             <div class="products-grid">
-                <div class="product-card">
+                <div class="product-card" id="delivery-opt1">
                     <div class="p-emoji">🚶</div>
                     <h3 data-i18n="delivery_opt1_h">Самовывоз</h3>
                     <p class="p-desc" data-i18n="delivery_opt1_p">Из магазина. Evil Man лично вручит игрушку с максимально злобным лицом.</p>
                     <p class="p-price" data-i18n="delivery_opt1_price">Бесплатно</p>
                 </div>
-                <div class="product-card">
+                <div class="product-card" id="delivery-opt2">
                     <div class="p-emoji">👹</div>
                     <h3 data-i18n="delivery_opt2_h">Личная передача</h3>
                     <p class="p-desc" data-i18n="delivery_opt2_p">Evil Man приедет сам. Время и место согласовываются в переписке. Опозданий не прощает.</p>
                     <p class="p-price" data-i18n="delivery_opt2_price">100 ₽ (за злость)</p>
                 </div>
-                <div class="product-card">
+                <div class="product-card" id="delivery-opt3">
                     <div class="p-emoji">🌌</div>
                     <h3 data-i18n="delivery_opt3_h">Телепортация</h3>
                     <p class="p-desc" data-i18n="delivery_opt3_p">Только для игрушек с уровнем EVIL выше 9000. Работает через Глорку-Флоркамвиль.</p>

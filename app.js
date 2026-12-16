@@ -24,7 +24,12 @@ const I18N = {
         btn_add_cart: "В корзину 🛒", btn_more: "Подробнее", btn_to_cart: "Перейти в корзину",
         bread_main: "Главная", bread_cat: "Каталог", product_not_found: "Игрушка не найдена", product_sold: "Похоже, Evil Man уже продал её кому-то другому.", btn_back_cat: "← В каталог",
         cart_title: "Корзина", cart_empty: "Пока пусто. Evil Man грустит.", cart_go_cat: "В каталог →", cart_items: "Товаров:", cart_total: "Итого:",
-        cart_checkout: "Оформить заказ 🎄", cart_clear: "Очистить корзину", cart_success: "Заказ оформлен! 🎉",
+        cart_checkout: "Оформить заказ 🎄", cart_explode: "Взорвать заказ 💥", cart_clear: "Очистить корзину", cart_success: "Заказ оформлен! 🎉",
+        cart_choose_delivery: "Выберите способ получения:",
+        delivery_more: "Подробнее →",
+        cart_delivery_all: "Все способы доставки →",
+        cart_delivery_picked: "Способ получения: <strong>{method}</strong>",
+        cart_delivery_cancel: "Отмена",
         cart_success_desc: "Спасибо, <strong>{name}</strong>! Evil Man уже собирает ваши злые игрушки.", btn_my_orders: "Мои заказы",
         cart_login_req: "Чтобы оформить заказ, <a href=\"account.html?next=cart.html\">войдите</a> или <a href=\"account.html?tab=register&next=cart.html\">зарегистрируйтесь</a>.",
         acc_title: "Личный кабинет", acc_hi: "Привет, <strong>{name}</strong>! 👋", acc_email: "Email: <span>{email}</span>",
@@ -33,8 +38,15 @@ const I18N = {
         acc_name_lbl: "Имя", acc_confirm_lbl: "Повторите пароль", acc_login_btn: "Войти", acc_reg_btn: "Зарегистрироваться",
         val_fill_all: "Заполните все поля", val_name_short: "Имя должно быть не короче 2 символов", val_email_bad: "Введите корректный email",
         val_pass_short: "Пароль должен быть не короче 4 символов", val_pass_match: "Пароли не совпадают",
+        cap_label: "Введите код с картинки",
+        cap_refresh: "↻ Другой код",
+        cap_confirm: "Подтвердить",
+        cap_cancel: "Отмена",
+        cap_wrong: "Неверный код капчи",
         toast_welcome: "Добро пожаловать!", toast_acc_created: "Аккаунт создан! 🎉", toast_logout: "Вы вышли из аккаунта",
         toast_added: "«{name}» добавлена в корзину", toast_go_cart: "Перейти в корзину →", toast_removed: "Товар удалён из корзины",
+        toast_max_warn: "Нельзя добавлять больше 5 игрушек! Максимум — 5.",
+        toast_max_explode: "Нельзя добавлять больше 5 игрушек! Игрушка взорвалась 💥",
         p_blue: "Синяя игрушка", p_purple: "Фиолетовая игрушка", p_lightblue: "Голубая игрушка", p_red: "Главная красная игрушка",
         p_yellow: "Жёлтая игрушка", p_green: "Зелёная игрушка", p_orange: "Оранжевая игрушка",
         d_blue: "Классический плюшевый медведь с очень злым характером. Обнимает крепко — отпускать не захочешь.",
@@ -198,7 +210,12 @@ const I18N = {
         btn_add_cart: "Add to cart 🛒", btn_more: "Details", btn_to_cart: "Go to cart",
         bread_main: "Home", bread_cat: "Catalog", product_not_found: "Toy not found", product_sold: "Looks like Evil Man already sold it to someone else.", btn_back_cat: "← Back to catalog",
         cart_title: "Cart", cart_empty: "Empty for now. Evil Man is sad.", cart_go_cat: "To catalog →", cart_items: "Items:", cart_total: "Total:",
-        cart_checkout: "Checkout 🎄", cart_clear: "Clear cart", cart_success: "Order placed! 🎉",
+        cart_checkout: "Checkout 🎄", cart_explode: "Explode order 💥", cart_clear: "Clear cart", cart_success: "Order placed! 🎉",
+        cart_choose_delivery: "Choose delivery method:",
+        delivery_more: "Details →",
+        cart_delivery_all: "All delivery options →",
+        cart_delivery_picked: "Delivery method: <strong>{method}</strong>",
+        cart_delivery_cancel: "Cancel",
         cart_success_desc: "Thank you, <strong>{name}</strong>! Evil Man is already packing your evil toys.", btn_my_orders: "My orders",
         cart_login_req: "To checkout, <a href=\"account.html?next=cart.html\">log in</a> or <a href=\"account.html?tab=register&next=cart.html\">register</a>.",
         acc_title: "My Account", acc_hi: "Hi, <strong>{name}</strong>! 👋", acc_email: "Email: <span>{email}</span>",
@@ -207,8 +224,15 @@ const I18N = {
         acc_name_lbl: "Name", acc_confirm_lbl: "Confirm password", acc_login_btn: "Log in", acc_reg_btn: "Register",
         val_fill_all: "Fill in all fields", val_name_short: "Name must be at least 2 characters", val_email_bad: "Enter a valid email",
         val_pass_short: "Password must be at least 4 characters", val_pass_match: "Passwords do not match",
+        cap_label: "Enter the code from the image",
+        cap_refresh: "↻ Another code",
+        cap_confirm: "Confirm",
+        cap_cancel: "Cancel",
+        cap_wrong: "Incorrect captcha code",
         toast_welcome: "Welcome!", toast_acc_created: "Account created! 🎉", toast_logout: "You logged out",
         toast_added: "“{name}” added to cart", toast_go_cart: "Go to cart →", toast_removed: "Item removed from cart",
+        toast_max_warn: "You cannot add more than 5 toys! Maximum is 5.",
+        toast_max_explode: "You cannot add more than 5 toys! The toy exploded 💥",
         p_blue: "Blue toy", p_purple: "Purple toy", p_lightblue: "Light blue toy", p_red: "Main red toy",
         p_yellow: "Yellow toy", p_green: "Green toy", p_orange: "Orange toy",
         d_blue: "A classic plush bear with a very evil character. Hugs tight — you won't want to let go.",
@@ -372,7 +396,12 @@ const I18N = {
         btn_add_cart: "In cartellam 🛒", btn_more: "Plura", btn_to_cart: "Ad cartellam ire",
         bread_main: "Domus", bread_cat: "Catalogus", product_not_found: "Nuga non inventa est", product_sold: "Videtur Evil Man eam iam alicui vendidisse.", btn_back_cat: "← Ad catalogum",
         cart_title: "Cartella", cart_empty: "Inanis adhuc. Evil Man tristis est.", cart_go_cat: "Ad catalogum →", cart_items: "Res:", cart_total: "Summa:",
-        cart_checkout: "Perfice mandatum 🎄", cart_clear: "Purgare cartellam", cart_success: "Mandatum perfectum! 🎉",
+        cart_checkout: "Perfice mandatum 🎄", cart_explode: "Dirumpe mandatum 💥", cart_clear: "Purgare cartellam", cart_success: "Mandatum perfectum! 🎉",
+        cart_choose_delivery: "Elige modum accipiendi:",
+        delivery_more: "Plura →",
+        cart_delivery_all: "Omnes modi accipiendi →",
+        cart_delivery_picked: "Modus accipiendi: <strong>{method}</strong>",
+        cart_delivery_cancel: "Cancel",
         cart_success_desc: "Gratias tibi, <strong>{name}</strong>! Evil Man iam nugas malignas tuas colligit.", btn_my_orders: "Mandata mea",
         cart_login_req: "Ut mandatum perficias, <a href=\"account.html?next=cart.html\">intra</a> vel <a href=\"account.html?tab=register&next=cart.html\">inscribe te</a>.",
         acc_title: "Ratio personalis", acc_hi: "Salve, <strong>{name}</strong>! 👋", acc_email: "Inscriptio electronica: <span>{email}</span>",
@@ -381,8 +410,15 @@ const I18N = {
         acc_name_lbl: "Nomen", acc_confirm_lbl: "Confirma tesseram", acc_login_btn: "Intra", acc_reg_btn: "Inscribe te",
         val_fill_all: "Imple omnia campi", val_name_short: "Nomen saltem 2 litteras habere debet", val_email_bad: "Inscriptionem validam electronicam trade",
         val_pass_short: "Tessera saltem 4 litteras habere debet", val_pass_match: "Tesserae non congruunt",
+        cap_label: "Scribe codicem ex imagine",
+        cap_refresh: "↻ Alius codex",
+        cap_confirm: "Confirma",
+        cap_cancel: "Cancel",
+        cap_wrong: "Codex captchae falsus",
         toast_welcome: "Salve!", toast_acc_created: "Ratio creata! 🎉", toast_logout: "Existi",
         toast_added: "«{name}» in cartellam addita est", toast_go_cart: "Ad cartellam ire →", toast_removed: "Res ex cartella remota est",
+        toast_max_warn: "Non licet plus quam 5 nugas addere! Maximum est 5.",
+        toast_max_explode: "Non licet plus quam 5 nugas addere! Nuga explosa est 💥",
         p_blue: "Nuga caerulea", p_purple: "Nuga purpurea", p_lightblue: "Nuga cyanea", p_red: "Nuga rubra principalis",
         p_yellow: "Nuga flava", p_green: "Nuga viridis", p_orange: "Nuga aurantiaca",
         d_blue: "Ursus villosus classicus ingenio malignissimo. Artissime amplectitur — dimittere noles.",
@@ -726,4 +762,31 @@ document.addEventListener('DOMContentLoaded', () => {
         const input = wrap ? wrap.querySelector('input[type="number"]') : null;
         addToCart(id, input ? input.value : 1);
     });
-});
+});function initToyCursor() {
+    const flower = document.querySelector('.toys-flower');
+    if (!flower) return;
+
+    function makeCursor(emoji) {
+        const size = 40;
+        const canvas = document.createElement('canvas');
+        canvas.width = size;
+        canvas.height = size;
+        const ctx = canvas.getContext('2d');
+        ctx.font = `${size - 8}px "Segoe UI Emoji", "Apple Color Emoji", "Noto Color Emoji", sans-serif`;
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText(emoji, size / 2, size / 2 + 2);
+        return `url(${canvas.toDataURL('image/png')}) 16 16, auto`;
+    }
+
+    flower.addEventListener('click', (e) => {
+        const btn = e.target.closest('.toy');
+        if (!btn) return;
+        const emoji = btn.textContent.trim();
+        if (!emoji) return;
+        document.body.classList.add('emoji-cursor');
+        document.body.style.setProperty('--emoji-cursor', makeCursor(emoji));
+    });
+}
+
+document.addEventListener('DOMContentLoaded', initToyCursor);
